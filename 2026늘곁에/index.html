@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>늘 곁에 조합원 한자리 · 참석 회신 · 진주텃밭</title>
+<meta name="description" content="2026 우수 이용 조합원 간담회 「늘 곁에 조합원 한자리」 초대장입니다. 1차 12월 16일(수) 금산 사랑방, 2차 12월 21일(월) 클라운지, 저녁 6시 30분. 참석 여부를 알려 주세요.">
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="진주텃밭협동조합">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="초대합니다 · 늘 곁에 조합원 한자리">
+<meta property="og:description" content="1차 12/16(수) 금산 사랑방 · 2차 12/21(월) 클라운지 · 저녁 6시 30분 | 참석 여부를 알려 주세요">
+<meta property="og:url" content="https://jjcoop.co.kr/2026늘곁에/">
+<meta property="og:image" content="https://jjcoop.co.kr/img/neul/og-invite.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 초대장 그림의 빛깔(크림 종이 · 짙은 초록 · 밤색 · 금빛 리본)을 그대로 따른다. 50~60대 조합원이 휴대폰으로 보는 것을 기준으로 글씨를 크게 */
+:root{
+  --paper:#F7EEDC; --paper2:#FBF6EA; --panel:#FFFDF7;
+  --green:#2F4A33; --green-soft:#E6EDE3;
+  --brown:#6B4226; --gold:#D99A2B; --gold-soft:#FBEBCB;
+  --red:#C0392B;
+  --ink:#2A2520; --muted:#6E6457; --line:rgba(60,45,25,.18);
+  --serif:'Gowun Batang','Nanum Myeongjo',serif;
+  --sans:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.65 var(--sans);word-break:keep-all}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:600px;margin:0 auto;padding-block:16px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.invite{border-radius:6px;box-shadow:0 6px 24px rgba(60,40,10,.18);width:100%}
+.jump{display:block;margin:18px 0 0;text-align:center;background:var(--green);color:#fff;text-decoration:none;
+  font:700 20px var(--sans);border-radius:14px;padding:16px}
+
+section{margin-top:28px}
+h2{font:700 23px/1.35 var(--serif);color:var(--green);margin:0 0 12px;text-align:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+
+/* 일정 요약 */
+.when{display:grid;gap:10px}
+.w{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;background:var(--panel);border:1.5px solid var(--green);border-radius:14px;padding:14px 16px}
+.w .n{grid-row:span 3;background:var(--green);color:#fff;font-weight:700;border-radius:999px;padding:2px 12px;font-size:16px;align-self:start}
+.w b{font:700 19px var(--serif)}
+.w span{color:var(--muted);font-size:16px}
+
+/* 고르기 */
+.choices{display:grid;gap:10px}
+.c{display:flex;gap:12px;align-items:center;border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;cursor:pointer;min-height:64px}
+.c input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--green)}
+.c .t{display:grid}
+.c .t b{font-size:19px}
+.c .t small{color:var(--muted);font-size:15px}
+.c:has(input:checked){border-color:var(--green);background:var(--green-soft)}
+.c.maybe:has(input:checked){border-color:var(--gold);background:var(--gold-soft)}
+.c.no:has(input:checked){border-color:#8A8073;background:#EFEBE4}
+
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+label.l{font-weight:600}
+label.l i{color:var(--red);font-style:normal}
+input[type=text],input[type=tel],textarea{width:100%;font:500 18px var(--sans);color:var(--ink);background:#fff;
+  border:1.5px solid var(--line);border-radius:12px;padding:12px;min-height:52px}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.need{border-color:var(--red)!important}
+.hint{font-size:15px;color:var(--muted)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer}
+.check input{width:24px;height:24px;margin-top:2px;flex:none;accent-color:var(--green)}
+.terms{font-size:15px;color:var(--muted);background:var(--paper2);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.go{display:block;width:100%;border:0;background:var(--brown);color:#fff;font:700 21px var(--sans);border-radius:14px;min-height:60px;cursor:pointer;margin-top:20px}
+.go:disabled{background:#9C9184;cursor:default}
+.msg{margin-top:12px;font-weight:600;color:var(--red);min-height:1em;text-align:center}
+
+.done{text-align:center;background:var(--panel);border:1.5px solid var(--green);border-radius:18px;padding:26px 18px;margin-top:24px}
+.done .ok{width:68px;height:68px;border-radius:50%;background:var(--green);color:#fff;font-size:36px;line-height:68px;margin:0 auto 12px}
+.done h2{margin-bottom:8px}
+.done .big{font:700 22px/1.5 var(--serif);color:var(--brown);margin:10px 0}
+.done p{margin:6px 0}
+.again{margin-top:16px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 16px var(--sans);border-radius:12px;padding:0 16px;min-height:46px;cursor:pointer}
+.closed{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+footer{margin-top:34px;padding-top:18px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);text-align:center}
+.preview{background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:10px;padding:8px 12px;font-weight:600;margin-bottom:12px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="preview" id="previewNote" hidden>미리보기입니다 — 눌러도 서버에 저장되지 않습니다.</div>
+
+  <div id="top">
+    <img class="invite" src="../img/neul/invite.webp" width="1080" height="1528"
+      alt="초대합니다. 우수 이용 조합원 간담회 「늘 곁에 조합원 한자리」. 1차 12월 16일(수) 저녁 6시 30분 금산 사랑방(금산 매장 바라보고 왼쪽), 2차 12월 21일(월) 저녁 6시 30분 클라운지(진양호점 맞은편, 구 할리스 건물 3층). 함께하는 프로그램: 간단 저녁식사, 감사선물 증정, 특별선물 이벤트, 조합원 이야기 나눔.">
+    <a class="jump" href="#reply">참석 여부 알려 주기 ↓</a>
+
+    <section>
+      <h2>모임 일정</h2>
+      <div class="when">
+        <div class="w"><span class="n">1차</span><b>12월 16일(수) 저녁 6시 30분</b><span>금산 사랑방</span><span>금산 매장 바라보고 왼쪽</span></div>
+        <div class="w"><span class="n">2차</span><b>12월 21일(월) 저녁 6시 30분</b><span>클라운지</span><span>진양호점 맞은편, 구 할리스 건물 3층</span></div>
+      </div>
+      <p class="hint" style="text-align:center;margin:10px 0 0">간단 저녁식사 · 감사선물 증정 · 특별선물 이벤트 · 조합원 이야기 나눔</p>
+    </section>
+  </div>
+
+  <div id="closed" class="closed" hidden>
+    <h2>참석 회신을 마감했습니다</h2>
+    <p>문의 사무국 <b>055-763-1243</b></p>
+  </div>
+
+  <form id="form" novalidate>
+    <section>
+      <h2 id="reply">참석 여부를 알려 주세요</h2>
+      <div class="choices" role="radiogroup" aria-labelledby="reply">
+        <label class="c"><input type="radio" name="choice" value="1"><span class="t"><b>1차에 갑니다</b><small>12월 16일(수) 저녁 6시 30분 · 금산 사랑방</small></span></label>
+        <label class="c"><input type="radio" name="choice" value="2"><span class="t"><b>2차에 갑니다</b><small>12월 21일(월) 저녁 6시 30분 · 클라운지</small></span></label>
+        <label class="c maybe"><input type="radio" name="choice" value="maybe"><span class="t"><b>아직 잘 모르겠어요</b><small>정해지면 다시 알려 주세요</small></span></label>
+        <label class="c no"><input type="radio" name="choice" value="no"><span class="t"><b>이번에는 어려워요</b><small>마음만 함께할게요</small></span></label>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <div class="field">
+          <label class="l" for="name">이름 <i>*</i></label>
+          <input type="text" id="name" autocomplete="name" maxlength="20">
+        </div>
+        <div class="field">
+          <label class="l" for="phone">휴대폰 번호 <i>*</i></label>
+          <input type="tel" id="phone" autocomplete="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13">
+          <span class="hint">마음이 바뀌시면 같은 번호로 다시 보내 주세요. 앞의 답이 바뀝니다.</span>
+        </div>
+        <div class="field">
+          <label class="l" for="memo">조합에 하고 싶은 말씀 <span class="hint">(안 적으셔도 됩니다)</span></label>
+          <textarea id="memo" maxlength="300" placeholder="예) 이런 생활재가 있으면 좋겠어요"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <div class="terms">모으는 것: 이름, 휴대폰 번호<br>
+        쓰는 곳: 간담회 참석 확인과 안내 연락<br>
+        보관 기간: 간담회를 마친 뒤 지체 없이 파기</div>
+        <label class="check"><input type="checkbox" id="agree"> 위 내용에 동의합니다 <span style="color:var(--red)">*</span></label>
+      </div>
+      <button type="button" class="go" id="go">보내기</button>
+      <p class="msg" id="msg" role="alert"></p>
+    </section>
+  </form>
+
+  <div id="done" class="done" hidden>
+    <div class="ok" aria-hidden="true">✓</div>
+    <h2 id="dTitle">잘 받았습니다</h2>
+    <p class="big" id="dBig"></p>
+    <p id="dText"></p>
+    <button type="button" class="again" id="again">답 바꾸기</button>
+  </div>
+
+  <footer>진주우리먹거리협동조합 진주텃밭<br>문의 사무국 055-763-1243</footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var SB_URL = 'https://kshhijgecxnngzslpvwe.supabase.co/rest/v1';
+  var SB_KEY = 'sb_publishable_0zmergZcuO4TDW8cXHGzDA_lEy93OL8';
+  // 홈페이지(jjcoop.co.kr)가 아닌 곳에서 열면 미리보기 — 서버로 보내지 않는다
+  var PREVIEW = !/jjcoop\.co\.kr$/.test(location.hostname);
+  var TEXT = {
+    '1': ['1차 모임에서 뵙겠습니다', '12월 16일(수) 저녁 6시 30분<br>금산 사랑방 (금산 매장 바라보고 왼쪽)'],
+    '2': ['2차 모임에서 뵙겠습니다', '12월 21일(월) 저녁 6시 30분<br>클라운지 (진양호점 맞은편, 구 할리스 건물 3층)'],
+    'maybe': ['정해지시면 다시 알려 주세요', '이 화면을 다시 열어 같은 번호로 보내 주시면 됩니다.'],
+    'no': ['이번에는 함께하지 못하셔서 아쉽습니다', '늘 곁에서 함께해 주셔서 고맙습니다.']
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function say(t){ $('msg').textContent = t; }
+  if (PREVIEW) $('previewNote').hidden = false;
+
+  function closeNow(){ $('form').hidden = true; $('closed').hidden = false; document.querySelector('.jump').hidden = true; }
+  if (!PREVIEW) {
+    fetch(SB_URL + '/rpc/neul2026_status', { method:'POST', headers:{ apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY, 'Content-Type':'application/json' }, body:'{}' })
+      .then(function(r){ return r.json(); }).then(function(j){ if (j && j.open === false) closeNow(); }).catch(function(){});
+  }
+
+  function fmtPhone(v){
+    var d = v.replace(/\D/g,'').slice(0,11);
+    return d.replace(/^(\d{0,3})(\d{0,4})(\d{0,4}).*/, function(_,a,b,c){ return [a,b,c].filter(Boolean).join('-'); });
+  }
+  $('phone').addEventListener('input', function(){ this.value = fmtPhone(this.value); });
+  function phoneOk(v){ return /^0\d{8,10}$/.test(v.replace(/\D/g,'')); }
+  function need(el, text){ el.classList.add('need'); el.scrollIntoView({behavior:'smooth', block:'center'}); try{ el.focus({preventScroll:true}); }catch(e){} say(text); return false; }
+  document.querySelectorAll('input,textarea').forEach(function(el){ el.addEventListener('input', function(){ el.classList.remove('need'); say(''); }); });
+  document.querySelectorAll('input[name=choice]').forEach(function(el){ el.addEventListener('change', function(){ document.querySelector('.choices').classList.remove('need'); say(''); }); });
+
+  function picked(){ var r = document.querySelector('input[name=choice]:checked'); return r ? r.value : ''; }
+  function check(){
+    if (!picked()) { var b = document.querySelector('.choices'); b.scrollIntoView({behavior:'smooth', block:'center'}); say('참석 여부를 골라 주세요.'); return false; }
+    if (!$('name').value.trim()) return need($('name'), '이름을 적어 주세요.');
+    if (!phoneOk($('phone').value)) return need($('phone'), '휴대폰 번호를 확인해 주세요.');
+    if (!$('agree').checked) return need($('agree'), '개인정보 동의에 체크해 주세요.');
+    return true;
+  }
+
+  var sending = false;
+  $('go').addEventListener('click', function(){
+    if (sending) return;
+    say('');
+    if (!check()) return;
+    var body = { p_name: $('name').value.trim(), p_phone: $('phone').value.trim(), p_choice: picked(), p_message: $('memo').value.trim() };
+    if (PREVIEW) { showDone({ changed:false }, body); return; }
+    sending = true; $('go').disabled = true; $('go').textContent = '보내는 중…';
+    fetch(SB_URL + '/rpc/neul2026_reply', {
+      method:'POST', headers:{ apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY, 'Content-Type':'application/json' },
+      body: JSON.stringify(body)
+    })
+      .then(function(res){ return res.json().catch(function(){ return {}; }).then(function(j){ if (!res.ok) throw new Error((j && j.message) || ''); return j; }); })
+      .then(function(r){ showDone(r, body); })
+      .catch(function(err){
+        var m = String(err && err.message || '');
+        say(/[가-힣]/.test(m) ? m : '보내지 못했습니다. 통신 상태를 확인하고 다시 눌러 주세요. (적으신 내용은 그대로 있습니다)');
+        if (/마감/.test(m)) closeNow();
+      })
+      .then(function(){ sending = false; $('go').disabled = false; $('go').textContent = '보내기'; });
+  });
+
+  function showDone(r, b){
+    var t = TEXT[b.p_choice];
+    $('dTitle').textContent = (r.changed ? '답을 바꾸었습니다, ' : '잘 받았습니다, ') + b.p_name + ' 조합원님';
+    $('dBig').textContent = t[0];
+    $('dText').innerHTML = t[1];
+    $('form').hidden = true; $('top').hidden = true;
+    $('done').hidden = false;
+    window.scrollTo(0, 0);
+  }
+  $('again').addEventListener('click', function(){
+    $('done').hidden = true; $('top').hidden = false; $('form').hidden = false;
+    $('reply').scrollIntoView();
+  });
+})();
+</script>
+</body>
+</html>

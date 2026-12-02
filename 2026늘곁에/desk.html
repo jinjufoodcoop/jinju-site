@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>늘 곁에 조합원 한자리 · 참석 회신 취합 · 담당자</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#2F4A33; --green-soft:#E6EDE3; --brown:#6B4226; --gold:#D99A2B; --gold-soft:#FBEBCB; --red:#C0392B;
+  --ink:#2A2520; --muted:#6E6457; --bg:#F7EEDC; --panel:#FFFDF7; --line:rgba(60,45,25,.18);
+  --sans:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);word-break:keep-all}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 40px}
+h1{font-size:22px;margin:18px 0 4px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.sub a{color:var(--brown)}
+button{font:600 15px var(--sans);border-radius:10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
+button.pri{background:var(--green);border-color:var(--green);color:#fff}
+button.warn{border-color:var(--red);color:var(--red)}
+input,select{font:500 15px var(--sans);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.login{max-width:360px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:20px;display:grid;gap:10px}
+.err{color:var(--red);font-weight:600;min-height:1em}
+.state{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--green);border-radius:12px;padding:12px 14px}
+.stat.m{border-top-color:var(--gold)}.stat.n{border-top-color:#8A8073}.stat.t{border-top-color:var(--brown)}
+.stat small{display:block;color:var(--muted);font-size:13px}
+.stat b{font-size:26px;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--muted);margin-left:4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{min-height:36px;font-size:14px;border-color:var(--line)}
+.tabs button.cur{background:var(--ink);border-color:var(--ink);color:#fff}
+.tools input[type=search]{flex:1;min-width:180px}
+.list{display:grid;gap:8px}
+.r{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--green);border-radius:12px;padding:10px 14px;display:grid;gap:6px}
+.r.maybe{border-left-color:var(--gold)}.r.no{border-left-color:#8A8073}
+.r .hd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.r .nm{font-weight:700;font-size:17px}
+.r .when{color:var(--muted);font-size:13px}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;color:#fff;background:var(--green)}
+.tag.maybe{background:var(--gold);color:var(--ink)}.tag.no{background:#8A8073}.tag.ct{background:var(--brown)}
+.memo{background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.acts button,.acts select{min-height:34px;font-size:14px}
+.edit{display:flex;flex-wrap:wrap;gap:6px;background:var(--gold-soft);border-radius:10px;padding:8px}
+.edit input{flex:1;min-width:200px}
+.empty{color:var(--muted);text-align:center;padding:30px}
+.preview{background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:10px;padding:8px 12px;font-weight:600;margin-top:12px}
+.confirm{background:#fff;border:2px solid var(--red);border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>늘 곁에 조합원 한자리 · 참석 회신</h1>
+  <p class="sub">담당자 전용 · 회신 페이지 <a href="./" target="_blank">jjcoop.co.kr/2026늘곁에</a> (문자용 jjcoop.co.kr/neul) · 1차 12/16(수) 금산 사랑방 · 2차 12/21(월) 클라운지</p>
+  <div class="preview" id="previewNote" hidden>미리보기입니다 — 보이는 회신은 시험용 가짜 자료이고, 눌러도 서버에 저장되지 않습니다.</div>
+
+  <form class="login" id="login" autocomplete="on">
+    <label for="pw"><b>비밀번호</b> <small style="color:var(--muted)">(절임배추 담당자 화면과 같음)</small></label>
+    <input type="password" id="pw" autocomplete="current-password">
+    <button type="submit" class="pri">들어가기</button>
+    <div class="err" id="loginErr" role="alert"></div>
+  </form>
+
+  <div id="main" hidden>
+    <div class="state">
+      <div id="openText"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" id="toggleOpen"></button>
+        <button type="button" id="reload">새로 불러오기</button>
+        <button type="button" id="logout">나가기</button>
+      </div>
+    </div>
+    <div class="confirm" id="confirmBox" hidden><span id="confirmText"></span><button type="button" class="warn" id="confirmYes">예</button><button type="button" id="confirmNo">아니요</button></div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="tools">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <input type="search" id="q" placeholder="이름·전화 뒷자리 찾기">
+    </div>
+    <div class="tools">
+      <button type="button" id="dlAll">회신 전체 엑셀</button>
+      <span class="err" id="msg" role="alert"></span>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var SB_URL = 'https://kshhijgecxnngzslpvwe.supabase.co/rest/v1';
+  var SB_KEY = 'sb_publishable_0zmergZcuO4TDW8cXHGzDA_lEy93OL8';
+  var KEY = 'neul2026_desk_pw';
+  var PREVIEW = !/jjcoop\.co\.kr$/.test(location.hostname);
+  var LABEL = { '1':'1차 참석 (12/16 금산 사랑방)', '2':'2차 참석 (12/21 클라운지)', 'maybe':'잘 모르겠어요', 'no':'불참' };
+  var SHORT = { '1':'1차 참석', '2':'2차 참석', 'maybe':'미정', 'no':'불참' };
+  var pass = '', rows = [], isOpen = true, tab = 'all', pending = null;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmtTime(t){ var d = new Date(t); return (d.getMonth()+1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+
+  var FAKE = [
+    {id:4,created_at:new Date().toISOString(),updated_at:new Date().toISOString(),name:'시험넷',phone:'010-0000-0004',choice:'maybe',message:null,changes:0,contacted:false,staff_note:null},
+    {id:3,created_at:new Date(Date.now()-36e5).toISOString(),updated_at:new Date(Date.now()-36e5).toISOString(),name:'시험셋',phone:'010-0000-0003',choice:'no',message:'선물 고맙습니다',changes:0,contacted:false,staff_note:null},
+    {id:2,created_at:new Date(Date.now()-72e5).toISOString(),updated_at:new Date(Date.now()-5e6).toISOString(),name:'시험둘',phone:'010-0000-0002',choice:'2',message:null,changes:1,contacted:false,staff_note:null},
+    {id:1,created_at:new Date(Date.now()-864e5).toISOString(),updated_at:new Date(Date.now()-864e5).toISOString(),name:'시험하나',phone:'010-0000-0001',choice:'1',message:'두부 늘 잘 먹고 있어요',changes:0,contacted:true,staff_note:'전화함'}
+  ];
+
+  function rpc(name, body){
+    if (PREVIEW) {
+      if (name === 'neul2026_desk_list') return Promise.resolve({ open:isOpen, rows: rows.length ? rows : FAKE.map(function(o){ return Object.assign({}, o); }) });
+      if (name === 'neul2026_desk_set_open') return Promise.resolve({ ok:true, open: body.p_open });
+      if (name === 'neul2026_desk_mark') {
+        var o = rows.filter(function(x){ return x.id === body.p_id; })[0];
+        if (body.p_field === 'contacted') o.contacted = body.p_value;
+        else if (body.p_field === 'note') o.staff_note = body.p_text || null;
+        else if (body.p_field === 'choice') { o.choice = body.p_text; o.changes++; }
+        else if (body.p_field === 'delete') rows = rows.filter(function(x){ return x.id !== body.p_id; });
+        return Promise.resolve({ ok:true });
+      }
+    }
+    return fetch(SB_URL + '/rpc/' + name, {
+      method:'POST', headers:{ apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY, 'Content-Type':'application/json' },
+      body: JSON.stringify(body)
+    }).then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error((j && j.message) || '서버 오류'); return j; }); });
+  }
+
+  $('login').addEventListener('submit', function(e){ e.preventDefault(); pass = $('pw').value; $('loginErr').textContent = ''; load(true); });
+  $('logout').addEventListener('click', function(){
+    try { sessionStorage.removeItem(KEY); } catch(err){}
+    pass = ''; rows = []; $('pw').value = ''; $('main').hidden = true; $('login').hidden = false;
+  });
+  $('reload').addEventListener('click', function(){ load(false); });
+
+  function load(first){
+    $('msg').textContent = '';
+    rpc('neul2026_desk_list', { p_pass: pass }).then(function(j){
+      if (j.error) { (first ? $('loginErr') : $('msg')).textContent = j.error; return; }
+      try { sessionStorage.setItem(KEY, pass); } catch(err){}
+      rows = j.rows || []; isOpen = j.open !== false;
+      $('login').hidden = true; $('main').hidden = false;
+      render();
+    }).catch(function(err){ (first ? $('loginErr') : $('msg')).textContent = '불러오지 못했습니다. ' + (err && err.message || ''); });
+  }
+
+  /* 확인 칸 (화면 안에서 묻기) */
+  function ask(text, fn){ pending = fn; $('confirmText').textContent = text; $('confirmBox').hidden = false; $('confirmBox').scrollIntoView({block:'center'}); }
+  $('confirmYes').addEventListener('click', function(){ $('confirmBox').hidden = true; var f = pending; pending = null; if (f) f(); });
+  $('confirmNo').addEventListener('click', function(){ $('confirmBox').hidden = true; pending = null; });
+
+  $('toggleOpen').addEventListener('click', function(){
+    var next = !isOpen;
+    ask(next ? '회신을 다시 받을까요?' : '회신 받기를 멈출까요? 회신 페이지에 「마감했습니다」가 뜹니다.', function(){
+      rpc('neul2026_desk_set_open', { p_pass: pass, p_open: next }).then(function(j){
+        if (j.error) { $('msg').textContent = j.error; return; }
+        isOpen = j.open; render();
+      }).catch(function(err){ $('msg').textContent = '바꾸지 못했습니다. ' + (err && err.message || ''); });
+    });
+  });
+
+  var TABS = [
+    ['all','전체', function(){ return true; }],
+    ['1','1차 참석', function(o){ return o.choice === '1'; }],
+    ['2','2차 참석', function(o){ return o.choice === '2'; }],
+    ['maybe','잘 모르겠어요', function(o){ return o.choice === 'maybe'; }],
+    ['no','불참', function(o){ return o.choice === 'no'; }],
+    ['msg','남긴 말씀', function(o){ return !!o.message; }]
+  ];
+  function tabFn(k){ return TABS.filter(function(t){ return t[0] === k; })[0][2]; }
+  $('q').addEventListener('input', renderList);
+
+  function render(){
+    $('openText').innerHTML = isOpen
+      ? '<span class="dot" style="background:var(--green)"></span><b>지금 회신 받는 중</b>'
+      : '<span class="dot" style="background:var(--red)"></span><b>회신 받기 멈춤</b>';
+    $('toggleOpen').textContent = isOpen ? '회신 받기 멈추기' : '회신 다시 받기';
+    $('toggleOpen').className = isOpen ? 'warn' : 'pri';
+    function n(c){ return rows.filter(function(o){ return o.choice === c; }).length; }
+    var mUn = rows.filter(function(o){ return o.choice === 'maybe' && !o.contacted; }).length;
+    $('stats').innerHTML =
+      '<div class="stat"><small>1차 · 12/16(수) 금산 사랑방</small><b>' + n('1') + '</b><span>명</span></div>' +
+      '<div class="stat"><small>2차 · 12/21(월) 클라운지</small><b>' + n('2') + '</b><span>명</span></div>' +
+      '<div class="stat m"><small>잘 모르겠어요</small><b>' + n('maybe') + '</b><span>명 · 아직 연락 안 함 ' + mUn + '</span></div>' +
+      '<div class="stat n"><small>불참</small><b>' + n('no') + '</b><span>명</span></div>' +
+      '<div class="stat t"><small>회신 합계</small><b>' + rows.length + '</b><span>명</span></div>';
+    $('tabs').innerHTML = TABS.map(function(t){
+      return '<button type="button" role="tab" data-k="' + t[0] + '" class="' + (t[0] === tab ? 'cur' : '') + '" aria-selected="' + (t[0] === tab) + '">' + t[1] + ' ' + rows.filter(t[2]).length + '</button>';
+    }).join('');
+    $('tabs').querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ tab = b.getAttribute('data-k'); render(); }); });
+    renderList();
+  }
+
+  function renderList(){
+    var q = $('q').value.trim().toLowerCase().replace(/-/g,'');
+    var list = rows.filter(tabFn(tab)).filter(function(o){
+      return !q || [o.name, o.phone, o.message, o.staff_note].join(' ').toLowerCase().replace(/-/g,'').indexOf(q) >= 0;
+    });
+    if (!list.length) { $('list').innerHTML = '<div class="empty">회신이 없습니다.</div>'; return; }
+    $('list').innerHTML = list.map(card).join('');
+    $('list').querySelectorAll('[data-act]').forEach(function(b){ b.addEventListener(b.tagName === 'SELECT' ? 'change' : 'click', act); });
+  }
+
+  function card(o){
+    var c = o.choice === 'maybe' ? 'maybe' : o.choice === 'no' ? 'no' : '';
+    return '<div class="r ' + c + '">' +
+      '<div class="hd"><span class="nm">' + esc(o.name) + '</span><span>' + esc(o.phone) + '</span>' +
+        '<span class="tag ' + c + '">' + SHORT[o.choice] + '</span>' +
+        (o.contacted ? '<span class="tag ct">연락함</span>' : '') +
+        '<span class="when">' + fmtTime(o.updated_at) + (o.changes ? ' · 답 바꿈 ' + o.changes + '번' : '') + '</span></div>' +
+      (o.message ? '<div class="memo">말씀: ' + esc(o.message) + '</div>' : '') +
+      (o.staff_note ? '<div class="memo" style="background:var(--gold-soft)">직원 메모: ' + esc(o.staff_note) + '</div>' : '') +
+      '<div class="acts">' +
+        '<button type="button" data-act="' + (o.contacted ? 'uncontact' : 'contact') + '" data-id="' + o.id + '">' + (o.contacted ? '연락함 풀기' : '연락함 표시') + '</button>' +
+        '<select data-act="choice" data-id="' + o.id + '" aria-label="답 바꾸기 (전화로 들은 것)">' +
+          '<option value="">답 바꾸기…</option>' +
+          ['1','2','maybe','no'].filter(function(k){ return k !== o.choice; }).map(function(k){ return '<option value="' + k + '">' + LABEL[k] + '</option>'; }).join('') +
+        '</select>' +
+        '<button type="button" data-act="noteopen" data-id="' + o.id + '">메모</button>' +
+        '<button type="button" class="warn" data-act="del" data-id="' + o.id + '">지우기</button>' +
+      '</div>' +
+      '<div class="edit" id="ed' + o.id + '" hidden><input type="text" id="nt' + o.id + '" maxlength="300" value="' + esc(o.staff_note || '') + '" placeholder="직원 메모 (비우면 지움)"><button type="button" class="pri" data-act="note" data-id="' + o.id + '">저장</button></div>' +
+    '</div>';
+  }
+
+  function mark(id, field, value, text){
+    $('msg').textContent = '';
+    return rpc('neul2026_desk_mark', { p_pass: pass, p_id: id, p_field: field, p_value: value == null ? null : value, p_text: text == null ? null : text })
+      .then(function(j){ if (j.error) { $('msg').textContent = j.error; return; } if (PREVIEW) render(); else load(false); })
+      .catch(function(err){ $('msg').textContent = '저장하지 못했습니다. ' + (err && err.message || ''); });
+  }
+
+  function act(){
+    var id = Number(this.getAttribute('data-id')), a = this.getAttribute('data-act');
+    var o = rows.filter(function(x){ return x.id === id; })[0];
+    if (a === 'contact') return mark(id, 'contacted', true);
+    if (a === 'uncontact') return mark(id, 'contacted', false);
+    if (a === 'noteopen') { $('ed' + id).hidden = false; $('nt' + id).focus(); return; }
+    if (a === 'note') return mark(id, 'note', null, $('nt' + id).value.trim());
+    if (a === 'choice') { var v = this.value; if (v) mark(id, 'choice', null, v); return; }
+    if (a === 'del') ask(o.name + ' 님 회신을 지울까요? 되살릴 수 없습니다.', function(){ mark(id, 'delete'); });
+  }
+
+  function csv(r){ return '﻿' + r.map(function(x){ return x.map(function(v){ v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }).join(','); }).join('\r\n'); }
+  $('dlAll').addEventListener('click', function(){
+    var order = { '1':0, '2':1, 'maybe':2, 'no':3 };
+    var out = [['참석여부','이름','휴대폰','남긴 말씀','연락함','직원메모','회신일시','답 바꾼 횟수']];
+    rows.slice().sort(function(a,b){ return order[a.choice] - order[b.choice] || a.name.localeCompare(b.name, 'ko'); }).forEach(function(o){
+      out.push([LABEL[o.choice], o.name, o.phone, o.message, o.contacted ? 'O' : '', o.staff_note, new Date(o.updated_at).toLocaleString('ko-KR'), o.changes]);
+    });
+    var d = new Date(Date.now() + 9*36e5).toISOString().slice(0,10).replace(/-/g,'');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv(out)], { type:'text/csv;charset=utf-8' }));
+    a.download = '늘곁에간담회_참석회신_' + d + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  if (PREVIEW) { $('previewNote').hidden = false; $('pw').value = '미리보기'; }
+  try { var saved = sessionStorage.getItem(KEY); if (saved && !PREVIEW) { $('pw').value = saved; pass = saved; load(true); } } catch(err){}
+})();
+</script>
+</body>
+</html>
