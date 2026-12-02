@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TBTI 운영자 통계 · 진주텃밭</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF3E7;--green:#193D24;--gold:#B58A42;--ink:#39251E;--muted:#7A6A5F;--line:#E8DCC8;--card:#FFFDF9;--serif:'Gowun Batang',serif;--sans:'IBM Plex Sans KR',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);word-break:keep-all}
+.wrap{max-width:1100px;margin:0 auto;padding:22px max(16px,4vw) 40px}
+h1{font:700 30px/1.3 var(--serif);color:var(--green);margin:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top small{display:block;color:var(--gold);font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools span{color:var(--muted);font-size:15px}
+button{font:600 16px var(--sans);border-radius:10px;min-height:42px;padding:0 14px;cursor:pointer;border:1.5px solid var(--green);background:#fff;color:var(--green)}
+.login{max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:20px;display:grid;gap:10px}
+.login input{font:500 18px var(--sans);padding:12px;border:1.5px solid #CDBFA8;border-radius:10px}
+.login button{background:var(--green);color:#fff;min-height:50px;font-size:18px}
+.err{color:#B04A2E;font-weight:600;min-height:1.4em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button[aria-pressed=true]{background:var(--green);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:700 40px/1.1 var(--serif);color:var(--green)}
+.kpi span{color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.box h2{font:700 20px var(--serif);color:var(--green);margin:0 0 4px}
+.box p.s{margin:0 0 14px;color:var(--muted);font-size:14px}
+.r{display:grid;grid-template-columns:6em minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:9px}
+.r .t{font-weight:700}
+.r .tr{height:24px;background:#F1E9DB;border-radius:99px;overflow:hidden}
+.r .tr i{display:block;height:100%;border-radius:99px}
+.r .v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;min-width:7.5em}
+.r .v small{color:var(--muted);font-weight:500}
+.combos{margin:12px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+.preview{background:#F5E8CB;border:1.5px solid var(--gold);border-radius:10px;padding:8px 12px;font-weight:600;margin-bottom:12px;font-size:15px}
+.links{margin-top:16px;font-size:15px;color:var(--muted)}
+.links code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="preview" id="pv" hidden>미리보기 — 예시 숫자입니다 (서버에 연결하지 않음)</div>
+  <div class="top">
+    <div><small>진주텃밭 조합원 유형 테스트</small><h1>TBTI 운영자 통계</h1></div>
+    <div class="tools" id="tools" hidden><span id="when"></span><button id="reload" type="button">새로고침</button><button id="logout" type="button">잠그기</button></div>
+  </div>
+
+  <form class="login" id="login">
+    <label for="pw">운영자 비밀번호 (절임배추 담당자 화면과 같음)</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button type="submit">통계 보기</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+
+  <div id="main" hidden>
+    <div class="tabs" id="tabs"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <div class="box"><h2>대표 유형 분포</h2><p class="s">한 사람당 한 번 — 최고점이 같으면 「복합 유형」으로 따로 셉니다.</p><div id="topDist"></div><ul class="combos" id="combos"></ul></div>
+      <div class="box"><h2>유형별 누적 점수</h2><p class="s">모든 참여자가 고른 답의 합 (한 사람 7점). 복합 유형도 실제 점수 그대로 들어갑니다.</p><div id="sumDist"></div></div>
+    </div>
+    <p class="err" id="msg"></p>
+    <p class="links">참여 링크 — 1차(12/16): <code>jjcoop.co.kr/tbti1</code> · 2차(12/21): <code>jjcoop.co.kr/tbti2</code> · 회차 없이: <code>jjcoop.co.kr/tbti</code><br>개인정보(이름·연락처)는 받지 않습니다. 이 화면은 30초마다 저절로 새로 고칩니다.</p>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var SB_URL = 'https://kshhijgecxnngzslpvwe.supabase.co/rest/v1';
+  var SB_KEY = 'sb_publishable_0zmergZcuO4TDW8cXHGzDA_lEy93OL8';
+  var KEY = 'tbti2026_desk_pw';
+  var PREVIEW = !/jjcoop\.co\.kr$/.test(location.hostname);
+  var ORDER = ['H','E','A','R','V'];
+  var T = { H:['건강수호형','#668344'], E:['지구지킴형','#418B87'], A:['농업상생형','#B58A42'], R:['관계소중형','#C47D64'], V:['가치소신형','#81709C'] };
+  var ROUNDS = [['all','전체'],['1','1차 간담회 (12/16)'],['2','2차 간담회 (12/21)'],['0','회차 없는 링크']];
+  var pass = '', data = null, tab = 'all', timer = null;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  var FAKE = { now:new Date().toISOString(), rounds:[
+      {round:'1',n:23,top_h:7,top_e:3,top_a:5,top_r:3,top_v:1,combo:4,sum_h:52,sum_e:26,sum_a:38,sum_r:30,sum_v:15},
+      {round:'2',n:18,top_h:4,top_e:4,top_a:3,top_r:2,top_v:2,combo:3,sum_h:34,sum_e:28,sum_a:27,sum_r:21,sum_v:16}],
+    combos:[{round:'1',top:'H+A',n:3},{round:'1',top:'E+R',n:1},{round:'2',top:'H+E',n:2},{round:'2',top:'A+R+V',n:1}] };
+
+  function rpc(name, body){
+    if (PREVIEW) return Promise.resolve(FAKE);
+    return fetch(SB_URL + '/rpc/' + name, { method:'POST', headers:{ apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY, 'Content-Type':'application/json' }, body: JSON.stringify(body) })
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error((j && j.message) || '서버 오류'); return j; }); });
+  }
+  if (PREVIEW) $('pv').hidden = false;
+  try { pass = sessionStorage.getItem(KEY) || ''; } catch(e){}
+  if (pass) load(true);
+
+  $('login').addEventListener('submit', function(e){ e.preventDefault(); pass = $('pw').value; $('loginErr').textContent = ''; load(true); });
+  $('reload').addEventListener('click', function(){ load(false); });
+  $('logout').addEventListener('click', function(){
+    try { sessionStorage.removeItem(KEY); } catch(e){}
+    pass = ''; data = null; clearInterval(timer); $('pw').value = ''; $('main').hidden = true; $('tools').hidden = true; $('login').hidden = false;
+  });
+
+  function load(first){
+    rpc('tbti2026_desk_stats', { p_pass: pass }).then(function(j){
+      if (j.error) { (first ? $('loginErr') : $('msg')).textContent = j.error; return; }
+      try { sessionStorage.setItem(KEY, pass); } catch(e){}
+      data = j; $('msg').textContent = '';
+      $('login').hidden = true; $('main').hidden = false; $('tools').hidden = false;
+      if (first) { clearInterval(timer); timer = setInterval(function(){ load(false); }, 30000); }
+      render();
+    }).catch(function(err){ (first ? $('loginErr') : $('msg')).textContent = '불러오지 못했습니다. ' + (err && err.message || ''); });
+  }
+
+  function pick(){
+    var keys = ['n','top_h','top_e','top_a','top_r','top_v','combo','sum_h','sum_e','sum_a','sum_r','sum_v'];
+    var o = {}; keys.forEach(function(k){ o[k] = 0; });
+    (data.rounds || []).forEach(function(r){ if (tab === 'all' || r.round === tab) keys.forEach(function(k){ o[k] += +r[k] || 0; }); });
+    return o;
+  }
+  function pct(a,b){ return b ? Math.round(a/b*1000)/10 : 0; }
+
+  function render(){
+    var d = new Date(data.now);
+    $('when').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2,'0') + ' 기준';
+    $('tabs').innerHTML = ROUNDS.map(function(r){ return '<button type="button" data-t="'+r[0]+'" aria-pressed="'+(tab===r[0])+'">'+r[1]+'</button>'; }).join('');
+    var o = pick(), n = o.n;
+    var single = ORDER.map(function(c){ return o['top_'+c.toLowerCase()]; });
+    var best = n ? ORDER.filter(function(c,i){ return single[i] === Math.max.apply(null, single) && single[i] > 0; }).map(function(c){ return T[c][0]; }).join(' · ') : '—';
+    $('kpis').innerHTML =
+      '<div class="kpi"><b>'+n+'</b><span>테스트 완료</span></div>'+
+      '<div class="kpi"><b>'+o.combo+'</b><span>복합 유형 ('+pct(o.combo,n)+'%)</span></div>'+
+      '<div class="kpi"><b style="font-size:24px;line-height:1.5">'+esc(best)+'</b><span>가장 많은 대표 유형</span></div>';
+    if (!n) { $('topDist').innerHTML = '<div class="empty">아직 완료한 테스트가 없습니다.</div>'; $('sumDist').innerHTML = ''; $('combos').innerHTML = ''; return; }
+    var maxTop = Math.max.apply(null, single.concat([o.combo]));
+    $('topDist').innerHTML = ORDER.map(function(c,i){
+      return row(T[c][0], T[c][1], single[i], maxTop, single[i]+'명 <small>'+pct(single[i],n)+'%</small>');
+    }).join('') + row('복합 유형', '#9A8C7E', o.combo, maxTop, o.combo+'명 <small>'+pct(o.combo,n)+'%</small>');
+    var sums = ORDER.map(function(c){ return o['sum_'+c.toLowerCase()]; }), maxSum = Math.max.apply(null, sums);
+    $('sumDist').innerHTML = ORDER.map(function(c,i){
+      return row(T[c][0], T[c][1], sums[i], maxSum, sums[i]+'점 <small>평균 '+(Math.round(sums[i]/n*10)/10)+'점</small>');
+    }).join('');
+    var cb = {};
+    (data.combos || []).forEach(function(x){ if (tab === 'all' || x.round === tab) cb[x.top] = (cb[x.top]||0) + (+x.n); });
+    var list = Object.keys(cb).sort(function(a,b){ return cb[b]-cb[a]; });
+    $('combos').innerHTML = list.length ? '<li>복합 유형 내역: ' + list.map(function(k){ return esc(k.split('+').map(function(c){ return (T[c]||[c])[0]; }).join('+')) + ' ' + cb[k] + '명'; }).join(' · ') + '</li>' : '';
+  }
+  function row(label, color, v, max, txt){
+    return '<div class="r"><span class="t" style="color:'+color+'">'+label+'</span><span class="tr"><i style="width:'+(max ? v/max*100 : 0)+'%;background:'+color+'"></i></span><span class="v">'+txt+'</span></div>';
+  }
+  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; tab = b.getAttribute('data-t'); render(); });
+})();
+</script>
+</body>
+</html>
