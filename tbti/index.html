@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나는 어떤 텃밭 조합원일까? · TBTI · 진주텃밭</title>
 <meta name="description" content="진주텃밭 조합원 유형 테스트 TBTI — 7가지 질문으로 나의 가치소비 유형을 알아보세요.">
-<!-- 진주텃밭 조합원 유형 테스트(TBTI) · 2026 늘 곁에 조합원 한자리 간담회용
-     회차 링크: jjcoop.co.kr/tbti1 (1차 12/16) · jjcoop.co.kr/tbti2 (2차 12/21) → 이 페이지 ?r=1 / ?r=2
+<!-- 진주텃밭 조합원 유형 테스트(TBTI) · 2026 연말 조합원 참여 행사 (간담회와는 관계없음, 은미님 2026-12-02)
+     참여 주소 하나: jjcoop.co.kr/tbti
      운영자 통계: jjcoop.co.kr/tbti/desk.html
      🔴 문항·선택지·채점표·유형 문구는 기획안(진주텃밭 조합원 유형 테스트(TBTI).hwp) 그대로. 임의로 고치지 않는다. -->
 <meta property="og:site_name" content="진주텃밭협동조합">
@@ -195,7 +195,7 @@ h1{font:700 clamp(32px,9vw,42px)/1.25 var(--serif);color:var(--green);text-align
       <div id="allTypes"></div>
     </div>
     <img class="logo" src="/img/logo.png" alt="진주텃밭">
-    <p class="foot">본 테스트는 전문 심리검사가 아닌, 조합원 간담회를 위한 재미있는 가치 탐색 프로그램입니다.</p>
+    <p class="foot">본 테스트는 전문 심리검사가 아닌, 연말을 맞아 조합원과 함께하는 재미있는 가치 탐색 프로그램입니다.</p>
   </section>
 </div>
 
@@ -275,8 +275,8 @@ h1{font:700 clamp(32px,9vw,42px)/1.25 var(--serif);color:var(--green);text-align
   function $(id){ return document.getElementById(id); }
   function show(id){ ['start','quiz','result'].forEach(function(s){ $(s).hidden = (s !== id); }); window.scrollTo(0,0); }
 
-  /* 회차: ?r=1 (1차 12/16) · ?r=2 (2차 12/21) · 그 밖은 0 */
-  var rq = (location.search.match(/[?&]r=([12])/) || [])[1] || '0';
+  /* 회차 구분은 쓰지 않는다 (서버 round 칸은 늘 '0') */
+  var rq = '0';
 
   var answers = [null,null,null,null,null,null,null], cur = 0, state = null;
   if (PREVIEW) $('previewNote').hidden = false;

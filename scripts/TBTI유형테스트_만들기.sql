@@ -1,6 +1,6 @@
 -- ══════════════════════════════════════════════════════════════
 --  진주텃밭 조합원 유형 테스트 TBTI — 결과 저장 · 운영자 통계
---  테스트 페이지: jjcoop.co.kr/tbti/   회차 링크: jjcoop.co.kr/tbti1 (1차 12/16) · jjcoop.co.kr/tbti2 (2차 12/21)
+--  테스트 페이지: jjcoop.co.kr/tbti/  (연말 조합원 참여 행사 · 간담회와 관계없음. round 칸은 늘 0)
 --  운영자 통계:   jjcoop.co.kr/tbti/desk.html
 --
 --  【하는 법】 Supabase → 진주텃밭 프로젝트 → SQL Editor → 전부 붙여넣고 Run

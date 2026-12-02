@@ -63,14 +63,13 @@ button{font:600 16px var(--sans);border-radius:10px;min-height:42px;padding:0 14
   </form>
 
   <div id="main" hidden>
-    <div class="tabs" id="tabs"></div>
     <div class="kpis" id="kpis"></div>
     <div class="grid">
       <div class="box"><h2>대표 유형 분포</h2><p class="s">한 사람당 한 번 — 최고점이 같으면 「복합 유형」으로 따로 셉니다.</p><div id="topDist"></div><ul class="combos" id="combos"></ul></div>
       <div class="box"><h2>유형별 누적 점수</h2><p class="s">모든 참여자가 고른 답의 합 (한 사람 7점). 복합 유형도 실제 점수 그대로 들어갑니다.</p><div id="sumDist"></div></div>
     </div>
     <p class="err" id="msg"></p>
-    <p class="links">참여 링크 — 1차(12/16): <code>jjcoop.co.kr/tbti1</code> · 2차(12/21): <code>jjcoop.co.kr/tbti2</code> · 회차 없이: <code>jjcoop.co.kr/tbti</code><br>개인정보(이름·연락처)는 받지 않습니다. 이 화면은 30초마다 저절로 새로 고칩니다.</p>
+    <p class="links">참여 주소: <code>jjcoop.co.kr/tbti</code><br>개인정보(이름·연락처)는 받지 않습니다. 이 화면은 30초마다 저절로 새로 고칩니다.</p>
   </div>
 </div>
 <script>
@@ -82,7 +81,6 @@ button{font:600 16px var(--sans);border-radius:10px;min-height:42px;padding:0 14
   var PREVIEW = !/jjcoop\.co\.kr$/.test(location.hostname);
   var ORDER = ['H','E','A','R','V'];
   var T = { H:['건강수호형','#668344'], E:['지구지킴형','#418B87'], A:['농업상생형','#B58A42'], R:['관계소중형','#C47D64'], V:['가치소신형','#81709C'] };
-  var ROUNDS = [['all','전체'],['1','1차 간담회 (12/16)'],['2','2차 간담회 (12/21)'],['0','회차 없는 링크']];
   var pass = '', data = null, tab = 'all', timer = null;
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -130,7 +128,6 @@ button{font:600 16px var(--sans);border-radius:10px;min-height:42px;padding:0 14
   function render(){
     var d = new Date(data.now);
     $('when').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2,'0') + ' 기준';
-    $('tabs').innerHTML = ROUNDS.map(function(r){ return '<button type="button" data-t="'+r[0]+'" aria-pressed="'+(tab===r[0])+'">'+r[1]+'</button>'; }).join('');
     var o = pick(), n = o.n;
     var single = ORDER.map(function(c){ return o['top_'+c.toLowerCase()]; });
     var best = n ? ORDER.filter(function(c,i){ return single[i] === Math.max.apply(null, single) && single[i] > 0; }).map(function(c){ return T[c][0]; }).join(' · ') : '—';
@@ -155,7 +152,6 @@ button{font:600 16px var(--sans);border-radius:10px;min-height:42px;padding:0 14
   function row(label, color, v, max, txt){
     return '<div class="r"><span class="t" style="color:'+color+'">'+label+'</span><span class="tr"><i style="width:'+(max ? v/max*100 : 0)+'%;background:'+color+'"></i></span><span class="v">'+txt+'</span></div>';
   }
-  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; tab = b.getAttribute('data-t'); render(); });
 })();
 </script>
 </body>
