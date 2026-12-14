@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>김치 완제품 주문 취합 · 담당자</title>
+<title>무농약 배추 김장김치 주문 취합 · 담당자</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,8 +86,8 @@ input[type=password],input[type=search],input[type=text],input[type=date]{font:5
 <body>
 <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="wrap">
-  <h1>김치 완제품 주문 취합</h1>
-  <p class="sub">담당자 전용 · 주문 페이지 <a href="./" target="_blank">jjcoop.co.kr/2026김치주문</a> (문자용 jjcoop.co.kr/kimchi) · 1kg 8,000원 · 매장 수령 12/23(수)·12/24(목) · 택배 +4,000원, 12/23 발송 → 12/24 도착</p>
+  <h1>무농약 배추 김장김치 주문 취합 <small style="font-size:14px;color:var(--muted)">권주현 농가</small></h1>
+  <p class="sub">담당자 전용 · 주문 페이지 <a href="./" target="_blank">jjcoop.co.kr/2026김치주문</a> (문자용 jjcoop.co.kr/kimchi) · 1kg 9,000원 · 매장 수령 12/23(수)·12/24(목) · 택배 +4,000원, 12/23 발송 → 12/24 도착</p>
   <div class="preview" id="previewNote" hidden>미리보기입니다 — 보이는 주문은 시험용 가짜 자료이고, 눌러도 서버에 저장되지 않습니다.</div>
 
   <form class="login" id="login" autocomplete="on">
@@ -151,10 +151,10 @@ input[type=password],input[type=search],input[type=text],input[type=date]{font:5
 
   /* ── 미리보기용 가짜 주문 ── */
   var FAKE = [
-    {id:4,created_at:new Date().toISOString(),orderer_name:'시험주문넷',orderer_phone:'010-0000-0004',q3:0,q5:0,q10:1,total_kg:10,place:'택배',pickup_date:'2026-12-24',recipient_name:'받는사람',recipient_phone:'010-0000-0099',zipcode:'52800',address:'경남 진주시 금산면 금산순환로 61',address_detail:'사무국',ship_fee:4000,total_amount:84000,memo:'문 앞에 두어 주세요',paid:true,paid_date:today(),payer_name:null,done:false,canceled:false,staff_note:null},
-    {id:3,created_at:new Date(Date.now()-18e5).toISOString(),orderer_name:'시험주문셋',orderer_phone:'010-0000-0003',q3:1,q5:1,q10:0,total_kg:8,place:'초전점',pickup_date:'2026-12-24',recipient_name:null,recipient_phone:null,zipcode:null,address:null,address_detail:null,ship_fee:0,total_amount:64000,memo:null,paid:false,paid_date:null,payer_name:null,done:false,canceled:false,staff_note:null},
-    {id:2,created_at:new Date(Date.now()-36e5).toISOString(),orderer_name:'시험주문둘',orderer_phone:'010-0000-0002',q3:0,q5:2,q10:0,total_kg:10,place:'금산점',pickup_date:'2026-12-23',recipient_name:null,recipient_phone:null,zipcode:null,address:null,address_detail:null,ship_fee:0,total_amount:80000,memo:'오후에 갈게요',paid:true,paid_date:today(),payer_name:'다른이름',done:false,canceled:false,staff_note:null},
-    {id:1,created_at:new Date(Date.now()-864e5).toISOString(),orderer_name:'시험주문하나',orderer_phone:'010-0000-0001',q3:2,q5:0,q10:0,total_kg:6,place:'진양호점',pickup_date:'2026-12-23',recipient_name:null,recipient_phone:null,zipcode:null,address:null,address_detail:null,ship_fee:0,total_amount:48000,memo:null,paid:false,paid_date:null,payer_name:null,done:false,canceled:true,staff_note:'전화로 취소'}
+    {id:4,created_at:new Date().toISOString(),orderer_name:'시험주문넷',orderer_phone:'010-0000-0004',q3:0,q5:0,q10:1,total_kg:10,place:'택배',pickup_date:'2026-12-24',recipient_name:'받는사람',recipient_phone:'010-0000-0099',zipcode:'52800',address:'경남 진주시 금산면 금산순환로 61',address_detail:'사무국',ship_fee:4000,total_amount:94000,memo:'문 앞에 두어 주세요',paid:true,paid_date:today(),payer_name:null,done:false,canceled:false,staff_note:null},
+    {id:3,created_at:new Date(Date.now()-18e5).toISOString(),orderer_name:'시험주문셋',orderer_phone:'010-0000-0003',q3:1,q5:1,q10:0,total_kg:8,place:'초전점',pickup_date:'2026-12-24',recipient_name:null,recipient_phone:null,zipcode:null,address:null,address_detail:null,ship_fee:0,total_amount:72000,memo:null,paid:false,paid_date:null,payer_name:null,done:false,canceled:false,staff_note:null},
+    {id:2,created_at:new Date(Date.now()-36e5).toISOString(),orderer_name:'시험주문둘',orderer_phone:'010-0000-0002',q3:0,q5:2,q10:0,total_kg:10,place:'금산점',pickup_date:'2026-12-23',recipient_name:null,recipient_phone:null,zipcode:null,address:null,address_detail:null,ship_fee:0,total_amount:90000,memo:'오후에 갈게요',paid:true,paid_date:today(),payer_name:'다른이름',done:false,canceled:false,staff_note:null},
+    {id:1,created_at:new Date(Date.now()-864e5).toISOString(),orderer_name:'시험주문하나',orderer_phone:'010-0000-0001',q3:2,q5:0,q10:0,total_kg:6,place:'진양호점',pickup_date:'2026-12-23',recipient_name:null,recipient_phone:null,zipcode:null,address:null,address_detail:null,ship_fee:0,total_amount:54000,memo:null,paid:false,paid_date:null,payer_name:null,done:false,canceled:true,staff_note:'전화로 취소'}
   ];
 
   function rpc(name, body){
