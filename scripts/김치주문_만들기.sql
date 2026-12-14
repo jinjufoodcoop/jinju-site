@@ -144,7 +144,7 @@ begin
       raise exception '받는 주소를 확인해 주세요.' using errcode = '23514';
     end if;
   else
-    if p_pickup_date not in (date '2026-12-23', date '2026-12-24') then
+    if p_pickup_date is null or p_pickup_date not in (date '2026-12-23', date '2026-12-24') then
       raise exception '수령일을 골라 주세요.' using errcode = '23514';
     end if;
     d := p_pickup_date;
