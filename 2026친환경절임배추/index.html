@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>친환경 절임배추 특별 주문 · 한정 50상자 · 진주텃밭</title>
+<meta name="description" content="산청 권주현 농가의 친환경(무농약 인증) 절임배추 20kg을 일반 절임배추 값 48,000원에. 한정 50상자, 택배비 무료. 12월 21일(월) 금산점·초전점·진양호점 수령 또는 22일(화) 택배 도착.">
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="진주텃밭협동조합">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="친환경 절임배추 20kg 62,000원 → 48,000원 · 한정 50상자">
+<meta property="og:description" content="산청 권주현 농가 무농약 배추 | 택배비 무료 | 12월 21일(월) 매장 수령 · 22일(화) 택배 도착 | 50상자 다 나가면 마감">
+<meta property="og:url" content="https://jjcoop.co.kr/eco/">
+<meta property="og:image" content="https://jjcoop.co.kr/img/kimjang-eco.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 김장김치 주문 페이지와 같은 틀. 배추 초록을 바탕색으로. 50~60대 조합원이 휴대폰으로 보는 것을 기준으로 글씨를 크게 */
+:root{
+  --red:#E83028; --red-deep:#C0221B;
+  --orange:#F0A800; --green:#A8B048; --green-deep:#4F5722;
+  --teal:#00A8A8; --teal-deep:#00706F;
+  --km:#3F7A2E; --km-deep:#2C5A1F; --km-soft:#EEF5E4;
+  --ink:#2B2721; --muted:#6B6358;
+  --bg:#FBF7EF; --panel:#FFFFFF; --soft:#F4EDDF;
+  --line:rgba(43,39,33,.14);
+  --serif:'Gowun Batang','Nanum Myeongjo',serif;
+  --sans:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);word-break:keep-all;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stripe{display:flex;height:6px}.stripe i{flex:1}
+.stripe i:nth-child(1){background:var(--red)}.stripe i:nth-child(2){background:var(--orange)}
+.stripe i:nth-child(3){background:var(--green)}.stripe i:nth-child(4){background:var(--teal)}
+
+.top{padding-block:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--muted);font-size:15px}
+.brand img{height:30px;width:auto}
+.hero{margin:14px 0 0;border-radius:18px;overflow:hidden;background:var(--soft)}
+.hero img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.hero .cap{padding:16px 18px 18px;background:#1F3A16;color:#fff}
+.hero .kicker{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px}
+h1{font:700 clamp(28px,8vw,40px)/1.25 var(--serif);margin:10px 0 4px;text-wrap:balance}
+.hero p{margin:0;font-size:16px;opacity:.95}
+.price-box{margin-top:14px;background:var(--panel);border:2px solid var(--red);border-radius:16px;padding:16px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.price-box .what{font-weight:700;font-size:18px}
+.price-box .what small{display:block;font-weight:500;font-size:15px;color:var(--muted)}
+.price-box .won{text-align:right}
+.price-box .was{display:block;color:var(--muted);font-size:16px;text-decoration:line-through;font-variant-numeric:tabular-nums}
+.price-box .now{font:700 32px var(--sans);color:var(--red-deep);font-variant-numeric:tabular-nums;white-space:nowrap}
+.left{margin-top:10px;background:var(--red);color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;font-size:19px;text-align:center}
+.left b{font-size:26px;font-variant-numeric:tabular-nums}
+.free{margin-top:10px;background:#FFF4D6;border:1.5px solid var(--orange);border-radius:12px;padding:10px 14px;font-weight:700;font-size:17px;text-align:center}
+.cert{margin-top:10px;display:flex;gap:14px;align-items:center;background:#EEF3DC;border:1.5px solid var(--green-deep);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.6}
+.cert b{color:var(--green-deep)}
+.cert small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.cert .seal{flex:none;width:64px;height:64px;border-radius:50%;background:var(--green-deep);color:#fff;font:700 15px var(--sans);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px #EEF3DC,inset 0 0 0 5px #fff}
+
+section{margin-top:30px}
+h2{font:700 22px/1.35 var(--serif);margin:0 0 12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2 small{font:500 14px var(--sans);color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+
+.letter{background:var(--km-soft);border-radius:16px;padding:20px 18px;font:400 18px/1.85 var(--serif)}
+.letter p{margin:0 0 12px}.letter p:last-child{margin:0}
+.letter b{color:var(--km-deep)}
+
+.info{width:100%;border-collapse:collapse;font-size:16px}
+.info th,.info td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.info th{width:28%;color:var(--muted);font-weight:600}
+
+.qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.qrow:first-child{padding-top:0}
+.qrow:last-of-type{border-bottom:0;padding-bottom:0}
+.qrow .pic{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none}
+.qrow .txt{flex:1;min-width:150px}
+.qrow .name{font-weight:700;font-size:19px}
+.qrow .spec{color:var(--muted);font-size:15px}
+.qrow .spec s{margin-right:4px}
+.qrow .spec b{color:var(--red-deep);font-size:17px}
+.qrow .badge{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;vertical-align:2px;margin-left:4px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.qty button{width:52px;height:52px;border:0;background:var(--soft);font-size:26px;font-weight:700;color:var(--ink);cursor:pointer}
+.qty button:active{background:#E9DFCB}
+.qty output{min-width:48px;text-align:center;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+input[type=text],input[type=tel],textarea{width:100%;font:500 17px var(--sans);color:var(--ink);background:var(--panel);
+  border:1.5px solid var(--line);border-radius:12px;padding:12px;min-height:48px}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.need{border-color:var(--red)!important;box-shadow:0 0 0 1px var(--red)}
+.hint{font-size:14px;color:var(--muted);margin-top:6px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+label.l,.l{font-weight:600}
+.l i{color:var(--red);font-style:normal}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.btn2{border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);font:600 16px var(--sans);border-radius:12px;padding:0 14px;min-height:48px;cursor:pointer;white-space:nowrap}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer}
+.check input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--teal-deep)}
+.ways{display:grid;gap:8px}
+.way{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:56px;background:var(--panel)}
+.way input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--teal-deep)}
+.way span{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-weight:600}
+.way small{color:var(--muted);font-size:14px;font-weight:500}
+.way:has(input:checked){border-color:var(--teal);box-shadow:0 0 0 1px var(--teal);background:#F2FAF9}
+.shipnote{background:#FFF4D6;border-radius:12px;padding:12px 14px;font-weight:600;margin-top:12px}
+
+.pay{background:#FFF4D6;border:1.5px solid var(--orange);border-radius:14px;padding:16px}
+.pay ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.pay strong{color:var(--red-deep)}
+.acct{margin:14px 0 4px;background:var(--panel);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.acct .num{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;user-select:all}
+.acct .who{font-size:15px;color:var(--muted)}
+.terms{font-size:14px;color:var(--muted);background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+.bar .sum{flex:1;min-width:0}
+.bar .sum small{display:block;font-size:13px;color:#D9D2C5}
+.bar .sum b{font-size:22px;font-variant-numeric:tabular-nums}
+.go{border:0;background:var(--red);color:#fff;font:700 18px var(--sans);border-radius:12px;padding:0 22px;min-height:52px;cursor:pointer;white-space:nowrap}
+.go:disabled{background:#8C857B;cursor:default}
+.msg{margin-top:12px;font-weight:600;color:var(--red-deep);min-height:1em}
+
+.done{text-align:center;padding-block:24px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--teal-deep);color:#fff;font-size:34px;line-height:64px;margin:0 auto 12px}
+.done h2{justify-content:center;font-size:24px}
+.done table{width:100%;border-collapse:collapse;margin:14px 0;text-align:left;font-variant-numeric:tabular-nums}
+.done td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.done td:last-child{text-align:right;font-weight:600}
+.closed{margin-top:24px;background:var(--panel);border:2px solid var(--km);border-radius:14px;padding:22px;text-align:center}
+.closed h2{justify-content:center}
+footer{margin-top:34px;padding-block:20px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="../img/logo.png" alt=""> 진주텃밭협동조합</div>
+    <div class="hero">
+      <img src="../img/kimjang-eco.jpg" alt="노랗게 속이 찬 친환경 인증 절임배추" width="800" height="800">
+      <div class="cap">
+        <span class="kicker">특별 할인 · 한정 50상자</span>
+        <h1>친환경 절임배추를<br>일반 절임배추 값에</h1>
+        <p>경남 산청 권주현 농가 · 무농약 인증 배추</p>
+      </div>
+    </div>
+    <div class="price-box">
+      <div class="what">친환경 절임배추<small>20kg (9~13포기) · 1상자</small></div>
+      <div class="won"><span class="was">62,000원</span><span class="now">48,000원</span></div>
+    </div>
+    <div class="left" id="leftBox">한정 <b>50</b>상자 · 다 나가면 마감</div>
+    <div class="free">🚚 택배비 무료! 진주텃밭이 냅니다</div>
+    <div class="cert">
+      <div class="seal" aria-hidden="true">무농약</div>
+      <div>산청 <b>권주현 농가</b>가 <b>무농약 인증</b>을 받아 기른 배추입니다.<small>무농약 인증번호 17303870</small></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="letter">
+      <p>올해 절임배추 출고가 모두 끝났습니다.<br>
+      함께해 주셔서 고맙습니다.</p>
+      <p>그런데 산청 <b>권주현 농가</b>의 <b>친환경 배추</b>가<br>
+      밭에 많이 남았습니다.</p>
+      <p>정성껏 기른 배추가 그냥 남지 않도록<br>
+      생산자님께서 <b>일반 절임배추 값</b>으로 내어 주셨고,<br>
+      진주텃밭은 <b>택배비</b>를 보탭니다.</p>
+      <p>딱 <b>50상자</b>입니다.<br>
+      아쉬운 사연을 <b>아름다운 소비</b>로 함께 마무리해 주세요.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>주문 안내</h2>
+    <div class="card">
+      <table class="info">
+        <tr><th>상품</th><td><b>친환경 절임배추 20kg</b> (9~13포기)<br><s>62,000원</s> → <b style="color:var(--red-deep)">48,000원</b></td></tr>
+        <tr><th>배추</th><td>경남 산청 <b>권주현 농가</b><br><b>무농약 인증</b> (인증번호 17303870)</td></tr>
+        <tr><th>수량</th><td><b>한정 50상자</b> — 다 나가면 주문이 닫힙니다</td></tr>
+        <tr><th>함께 주문</th><td>김치속 7kg 97,000원 (정가)</td></tr>
+        <tr><th>매장 수령</th><td><b>12월 21일(월)</b><br>금산점 · 초전점 · 진양호점 중 고르세요</td></tr>
+        <tr><th>택배</th><td><b>택배비 무료</b><br>12월 21일(월)에 보내 <b>22일(화)에 도착</b>합니다</td></tr>
+        <tr><th>결제</th><td>계좌이체 (입금하셔야 접수됩니다)</td></tr>
+        <tr><th>문의</th><td>사무국 055-763-1243</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <div id="closed" class="closed" hidden>
+    <h2 id="closedTitle">주문을 마감했습니다</h2>
+    <p id="closedText">함께해 주셔서 고맙습니다.</p>
+    <p>문의 사무국 <b>055-763-1243</b></p>
+  </div>
+
+  <form id="form" novalidate>
+    <section>
+      <h2 id="order">주문하기</h2>
+      <div class="card" id="qtyCard">
+        <div class="qrow">
+          <img class="pic" src="../img/kimjang-eco.jpg" alt="" width="64" height="64">
+          <div class="txt"><div class="name">친환경 절임배추 <span class="badge">특가</span></div><div class="spec">20kg · <s>62,000</s> <b>48,000원</b></div></div>
+          <div class="qty" data-k="eco">
+            <button type="button" data-d="-1" aria-label="친환경 절임배추 한 상자 빼기">−</button>
+            <output aria-live="polite">0</output>
+            <button type="button" data-d="1" aria-label="친환경 절임배추 한 상자 더하기">+</button>
+          </div>
+        </div>
+        <div class="qrow">
+          <img class="pic" src="../img/kimjang-sok.jpg" alt="" width="64" height="64">
+          <div class="txt"><div class="name">김치속</div><div class="spec">7kg · 97,000원</div></div>
+          <div class="qty" data-k="sok">
+            <button type="button" data-d="-1" aria-label="김치속 한 상자 빼기">−</button>
+            <output aria-live="polite">0</output>
+            <button type="button" data-d="1" aria-label="김치속 한 상자 더하기">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>받으실 곳</h2>
+      <div class="card">
+        <div class="ways" id="places">
+          <label class="way"><input type="radio" name="place" value="금산점"><span>금산점 <small>12월 21일(월) 매장에서 받기</small></span></label>
+          <label class="way"><input type="radio" name="place" value="초전점"><span>초전점 <small>12월 21일(월) 매장에서 받기</small></span></label>
+          <label class="way"><input type="radio" name="place" value="진양호점"><span>진양호점 <small>12월 21일(월) 매장에서 받기</small></span></label>
+          <label class="way"><input type="radio" name="place" value="택배"><span>택배로 받기 <small>택배비 무료 · 12월 22일(화) 도착</small></span></label>
+        </div>
+        <div id="shipNote" class="shipnote" hidden>📦 택배는 <b>12월 21일(월)</b>에 보내 <b>22일(화)</b>에 도착합니다. 택배비는 진주텃밭이 냅니다.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>주문하시는 분</h2>
+      <div class="card">
+        <div class="field">
+          <label class="l" for="oName">이름 <i>*</i></label>
+          <input type="text" id="oName" autocomplete="name" maxlength="20">
+          <div class="hint">입금하실 때 쓰는 이름(입금자명)과 <b>같게</b> 적어 주세요.</div>
+        </div>
+        <div class="field">
+          <label class="l" for="oPhone">휴대폰 번호 <i>*</i></label>
+          <input type="tel" id="oPhone" autocomplete="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13">
+        </div>
+      </div>
+    </section>
+
+    <section id="shipBox" hidden>
+      <h2>택배 받으시는 분</h2>
+      <div class="card">
+        <div class="field">
+          <label class="check"><input type="checkbox" id="same" checked> 주문하시는 분과 같습니다</label>
+        </div>
+        <div id="rBox" hidden>
+          <div class="field">
+            <label class="l" for="rName">받는 분 이름 <i>*</i></label>
+            <input type="text" id="rName" maxlength="20">
+          </div>
+          <div class="field">
+            <label class="l" for="rPhone">받는 분 휴대폰 <i>*</i></label>
+            <input type="tel" id="rPhone" inputmode="numeric" placeholder="010-0000-0000" maxlength="13">
+          </div>
+        </div>
+        <div class="field">
+          <label class="l" for="addr">받는 주소 <i>*</i></label>
+          <div class="row">
+            <input type="text" id="zip" placeholder="우편번호" readonly aria-label="우편번호">
+            <button type="button" class="btn2" id="findAddr">주소 찾기</button>
+          </div>
+          <input type="text" id="addr" placeholder="주소 찾기를 누르거나 직접 적어 주세요" maxlength="200">
+          <input type="text" id="addr2" placeholder="나머지 주소 (동·호수)" maxlength="100" aria-label="나머지 주소">
+        </div>
+        <p class="hint">받는 곳이 다르면 주문을 따로 해 주세요. (한 주문 = 한 주소)</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>요청사항 <small>없으면 비워 두세요</small></h2>
+      <div class="card">
+        <textarea id="memo" maxlength="250" aria-label="요청사항" placeholder="예) 오후에 찾으러 갈게요 / 문 앞에 두어 주세요"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h2>입금 안내</h2>
+      <div class="pay">
+        <ul>
+          <li>결제는 <b>계좌이체</b>입니다.</li>
+          <li><strong>입금까지 마치셔야 주문이 접수됩니다.</strong></li>
+          <li><strong>주문자 이름과 입금자명이 같아야 합니다.</strong></li>
+        </ul>
+        <div class="acct">
+          <div><div class="num">농협 351-0836-5221-33</div><div class="who">진주우리먹거리협동조합 진주텃밭</div></div>
+          <button type="button" class="btn2" id="copyAcct">계좌 복사</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>개인정보 동의</h2>
+      <div class="card">
+        <div class="terms">모으는 것: 주문자 이름·휴대폰 번호 (택배는 받는 분 이름·휴대폰·주소)<br>
+        쓰는 곳: 주문 확인, 입금 확인, 매장 수령·택배 발송<br>
+        보관 기간: 수령·발송과 정산을 마친 뒤 지체 없이 파기</div>
+        <label class="check"><input type="checkbox" id="agree"> 위 내용에 동의합니다 <span style="color:var(--red)">*</span></label>
+      </div>
+      <p class="msg" id="msg" role="alert"></p>
+    </section>
+  </form>
+
+  <div id="done" class="done" hidden>
+    <div class="ok" aria-hidden="true">✓</div>
+    <h2>주문이 들어왔습니다</h2>
+    <p>주문번호 <b id="dNo"></b></p>
+    <table id="dTable"></table>
+    <div class="pay" style="text-align:left">
+      <ul>
+        <li><strong>아래 계좌로 입금하시면 주문이 접수됩니다.</strong></li>
+        <li><strong>입금자명은 주문자 이름(<span id="dName"></span>)과 같아야 합니다.</strong></li>
+      </ul>
+      <div class="acct">
+        <div><div class="num">농협 351-0836-5221-33</div><div class="who">진주우리먹거리협동조합 진주텃밭</div></div>
+      </div>
+    </div>
+    <p style="margin-top:16px">권주현 농가의 친환경 배추를 함께 나눠 주셔서 고맙습니다. 💚</p>
+    <p class="hint">문의 사무국 055-763-1243</p>
+  </div>
+
+  <footer>진주우리먹거리협동조합 진주텃밭 · 경남 진주시 금산면 금산순환로 61 · 사무국 055-763-1243</footer>
+</div>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div class="sum"><small id="sumInfo">수량을 골라 주세요</small><b id="sum">0원</b></div>
+    <button type="button" class="go" id="go">주문하기</button>
+  </div>
+</div>
+
+<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" async></script>
+<script>
+(function(){
+  'use strict';
+  var SB_URL = 'https://kshhijgecxnngzslpvwe.supabase.co/rest/v1';
+  var SB_KEY = 'sb_publishable_0zmergZcuO4TDW8cXHGzDA_lEy93OL8';
+  var PRICE = { eco:48000, sok:97000 }, MAXEACH = 10;
+  var NAME = { eco:'친환경 절임배추 20kg', sok:'김치속 7kg' };
+  // 홈페이지(jjcoop.co.kr)가 아닌 곳에서 열면 미리보기 — 주문을 서버로 보내지 않는다
+  var PREVIEW = !/jjcoop\.co\.kr$/.test(location.hostname);
+  var q = { eco:0, sok:0 };
+  var left = 50;
+
+  function $(id){ return document.getElementById(id); }
+  function won(n){ return n.toLocaleString('ko-KR') + '원'; }
+  function say(t){ $('msg').textContent = t; }
+  function place(){ var r = document.querySelector('input[name=place]:checked'); return r ? r.value : ''; }
+  function total(){ return q.eco * PRICE.eco + q.sok * PRICE.sok; }
+
+  function showLeft(n){
+    left = n;
+    $('leftBox').innerHTML = n > 0 ? '남은 수량 <b>' + n + '</b>상자 · 다 나가면 마감' : '준비한 50상자가 모두 나갔습니다';
+  }
+  function closeNow(soldout){
+    $('form').hidden = true; $('bar').hidden = true; $('closed').hidden = false; document.body.style.paddingBottom = '0';
+    if (soldout) {
+      $('closedTitle').textContent = '50상자가 모두 나갔습니다';
+      $('closedText').innerHTML = '아름다운 소비에 함께해 주셔서 고맙습니다.<br>권주현 농가에 큰 힘이 되었습니다.';
+      showLeft(0);
+    }
+  }
+  if (!PREVIEW) {
+    fetch(SB_URL + '/rpc/eco_status', { method:'POST', headers:{ apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY, 'Content-Type':'application/json' }, body:'{}' })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (!j) return;
+        if (typeof j.left === 'number') showLeft(j.left);
+        if (j.left === 0) closeNow(true);
+        else if (j.open === false) closeNow(false);
+      })
+      .catch(function(){});
+  }
+
+  function render(){
+    document.querySelectorAll('.qty[data-k]').forEach(function(box){ box.querySelector('output').textContent = q[box.getAttribute('data-k')]; });
+    var parts = [];
+    if (q.eco) parts.push('절임배추 ' + q.eco + '상자');
+    if (q.sok) parts.push('김치속 ' + q.sok + '상자');
+    $('sum').textContent = won(total());
+    $('sumInfo').textContent = parts.length ? parts.join(' · ') + ' · 택배비 무료' : '수량을 골라 주세요';
+  }
+  document.querySelectorAll('.qty[data-k] button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.parentNode.getAttribute('data-k'), n = q[k] + Number(b.getAttribute('data-d'));
+      if (n > MAXEACH) { say('한 품목에 ' + MAXEACH + '상자까지 담을 수 있습니다. 더 필요하시면 사무국(055-763-1243)으로 연락 주세요.'); return; }
+      if (k === 'eco' && n > left) { say('친환경 절임배추가 ' + left + '상자 남았습니다.'); return; }
+      q[k] = Math.max(0, n);
+      $('qtyCard').classList.remove('need'); say(''); render();
+    });
+  });
+
+  document.querySelectorAll('input[name=place]').forEach(function(r){
+    r.addEventListener('change', function(){
+      var ship = place() === '택배';
+      $('shipNote').hidden = !ship; $('shipBox').hidden = !ship;
+      $('places').classList.remove('need'); render();
+    });
+  });
+  render();
+
+  $('same').addEventListener('change', function(){ $('rBox').hidden = this.checked; });
+
+  function fmtPhone(v){
+    var d = v.replace(/\D/g,'').slice(0,11);
+    if (d.indexOf('02') === 0) return d.replace(/^(02)(\d{0,4})(\d{0,4}).*/, function(_,a,b,c){ return [a,b,c].filter(Boolean).join('-'); });
+    return d.replace(/^(\d{0,3})(\d{0,4})(\d{0,4}).*/, function(_,a,b,c){ return [a,b,c].filter(Boolean).join('-'); });
+  }
+  ['oPhone','rPhone'].forEach(function(id){ $(id).addEventListener('input', function(){ this.value = fmtPhone(this.value); }); });
+  function phoneOk(v){ return /^0\d{8,10}$/.test(v.replace(/\D/g,'')); }
+
+  $('findAddr').addEventListener('click', function(){
+    if (!window.daum || !daum.Postcode) { say('주소 찾기를 불러오지 못했습니다. 주소를 직접 적어 주세요.'); $('addr').focus(); return; }
+    new daum.Postcode({ oncomplete: function(r){
+      $('zip').value = r.zonecode; $('addr').value = r.roadAddress || r.jibunAddress;
+      $('addr').classList.remove('need'); $('addr2').focus();
+    }}).open();
+  });
+
+  $('copyAcct').addEventListener('click', function(){
+    var b = this;
+    function ok(){ b.textContent = '복사됨'; setTimeout(function(){ b.textContent = '계좌 복사'; }, 1800); }
+    if (navigator.clipboard) navigator.clipboard.writeText('농협 351-0836-5221-33').then(ok, function(){});
+  });
+
+  function need(el, text){ el.classList.add('need'); el.scrollIntoView({behavior:'smooth', block:'center'}); try{ el.focus({preventScroll:true}); }catch(e){} say(text); return false; }
+  document.querySelectorAll('input,textarea').forEach(function(el){ el.addEventListener('input', function(){ el.classList.remove('need'); }); });
+
+  function check(){
+    if (!q.eco && !q.sok) return need($('qtyCard'), '수량을 골라 주세요.');
+    if (!place()) return need($('places'), '받으실 곳을 골라 주세요.');
+    var ship = place() === '택배';
+    if (!$('oName').value.trim()) return need($('oName'), '주문하시는 분 이름을 적어 주세요.');
+    if (!phoneOk($('oPhone').value)) return need($('oPhone'), '휴대폰 번호를 확인해 주세요.');
+    if (ship) {
+      if (!$('same').checked) {
+        if (!$('rName').value.trim()) return need($('rName'), '받는 분 이름을 적어 주세요.');
+        if (!phoneOk($('rPhone').value)) return need($('rPhone'), '받는 분 휴대폰 번호를 확인해 주세요.');
+      }
+      if ($('addr').value.trim().length < 5) return need($('addr'), '받는 주소를 적어 주세요.');
+    }
+    if (!$('agree').checked) return need($('agree'), '개인정보 동의에 체크해 주세요.');
+    return true;
+  }
+
+  var sending = false, jumped = false;
+  $('go').addEventListener('click', function(){
+    if (sending) return;
+    var formTop = $('order');
+    if (!jumped && formTop.getBoundingClientRect().top > window.innerHeight) { jumped = true; formTop.scrollIntoView({behavior:'smooth'}); return; }
+    jumped = true;
+    say('');
+    if (!check()) return;
+    var ship = place() === '택배', same = $('same').checked;
+    var body = {
+      p_orderer_name: $('oName').value.trim(),
+      p_orderer_phone: $('oPhone').value.trim(),
+      p_q_eco: q.eco, p_q_sok: q.sok,
+      p_place: place(),
+      p_recipient_name: ship ? (same ? $('oName').value.trim() : $('rName').value.trim()) : null,
+      p_recipient_phone: ship ? (same ? $('oPhone').value.trim() : $('rPhone').value.trim()) : null,
+      p_zipcode: ship ? $('zip').value.trim() : null,
+      p_address: ship ? $('addr').value.trim() : null,
+      p_address_detail: ship ? $('addr2').value.trim() : null,
+      p_memo: $('memo').value.trim()
+    };
+    if (PREVIEW) { showDone({ order_no:'미리보기', total: total() }, body); return; }
+
+    sending = true; $('go').disabled = true; $('go').textContent = '보내는 중…';
+    fetch(SB_URL + '/rpc/place_eco_order', {
+      method:'POST',
+      headers:{ apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY, 'Content-Type':'application/json' },
+      body: JSON.stringify(body)
+    })
+      .then(function(res){ return res.json().catch(function(){ return {}; }).then(function(j){ if (!res.ok) throw new Error((j && j.message) || ''); return j; }); })
+      .then(function(r){ showDone(r, body); })
+      .catch(function(err){
+        var m = String(err && err.message || '');
+        say(/[가-힣]/.test(m) ? m : '주문을 보내지 못했습니다. 통신 상태를 확인하고 다시 눌러 주세요. (적으신 내용은 그대로 있습니다)');
+        if (/모두 나갔/.test(m)) closeNow(true);
+        else if (/마감/.test(m)) closeNow(false);
+        else { var mm = m.match(/(\d+)상자 남았/); if (mm) showLeft(Number(mm[1])); }
+      })
+      .then(function(){ sending = false; $('go').disabled = false; $('go').textContent = '주문하기'; });
+  });
+
+  function showDone(r, b){
+    $('dNo').textContent = r.order_no;
+    $('dName').textContent = b.p_orderer_name;
+    var t = $('dTable'); t.innerHTML = '';
+    function addRow(a, c){ var tr = t.insertRow(); tr.insertCell().textContent = a; tr.insertCell().textContent = c; }
+    if (b.p_q_eco) addRow(NAME.eco, b.p_q_eco + '상자');
+    if (b.p_q_sok) addRow(NAME.sok, b.p_q_sok + '상자');
+    if (b.p_place === '택배') {
+      addRow('받는 곳', '택배 · ' + (b.p_address + ' ' + b.p_address_detail).trim());
+      addRow('도착', '12월 22일(화) (21일 발송)');
+      addRow('택배비', '무료');
+    } else {
+      addRow('받는 곳', b.p_place);
+      addRow('받는 날', '12월 21일(월)');
+    }
+    addRow('입금하실 금액', won(r.total));
+    $('form').hidden = true; $('bar').hidden = true;
+    document.querySelectorAll('header, section:not(form section)').forEach(function(s){ s.hidden = true; });
+    $('done').hidden = false;
+    document.body.style.paddingBottom = '0';
+    window.scrollTo(0, 0);
+  }
+})();
+</script>
+</body>
+</html>
