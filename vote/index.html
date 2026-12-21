@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리끼리 상장 투표 · 진주텃밭 송년회</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4a43;--snow:#f4fbf8;--ink:#12302c;--yel:#ffc22e;--red:#e83028}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:linear-gradient(#07332e,#17705f) fixed;color:#fff;font:17px/1.55 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all}
+h1,h2,button,.aw b{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+main{max-width:520px;margin:0 auto;padding:22px 16px 40px}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:74px;flex:none}
+.top small{display:block;color:var(--yel);font-size:15px}
+h1{margin:0;font-size:30px;line-height:1.15}
+.lead{margin:12px 0 18px;color:#d4ece6}
+form,.done,.closed{background:var(--snow);color:var(--ink);border-radius:20px;padding:20px 18px}
+.aw{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 12px;align-items:center;margin-bottom:18px}
+.aw i{grid-row:span 2;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font:26px Jua,sans-serif;font-style:normal}
+.aw b{font-size:22px;line-height:1.2}
+.aw span{font-size:14px;color:#4a6660;grid-column:2}
+.aw input{grid-column:1/-1;font:20px "Gowun Dodum",sans-serif;padding:12px 14px;border:2px solid #8db5ac;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.aw input:focus{outline:3px solid var(--yel);border-color:#0c4a43}
+button{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--red);color:#fff;font-size:22px;cursor:pointer}
+button:disabled{opacity:.5}
+.ghost{background:#0c4a43;font-size:18px;min-height:48px;margin-top:12px}
+#err{color:#b3150e;min-height:1.4em;margin:10px 0 0;text-align:center}
+.done h2,.closed h2{margin:0 0 8px;font-size:26px}
+.done ul{list-style:none;padding:0;margin:12px 0}
+.done li{background:#dcefe9;border-radius:10px;padding:8px 12px;margin-bottom:6px}
+.note{font-size:14px;color:#d4ece6;text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="../img/cday/char-thumb.webp" alt="엄지척 얼쑤"><div><small>2026 진주텃밭 임직원 송년회</small><h1>우리끼리 상장 투표</h1></div></div>
+  <p class="lead">상마다 떠오르는 동료 이름을 한 명씩 적어 주세요. 모르는 칸은 비워도 됩니다.</p>
+
+  <form id="f" novalidate hidden>
+    <label class="aw"><i style="background:#f0a800">1</i><b>버팀목상</b><span>한 해 든든하게 버텨 준 동료</span><input id="a" maxlength="12" autocomplete="off" placeholder="이름"></label>
+    <label class="aw"><i style="background:#00a8a8">2</i><b>웃음보따리상</b><span>늘 웃음을 나눠 준 동료</span><input id="b" maxlength="12" autocomplete="off" placeholder="이름"></label>
+    <label class="aw"><i style="background:#a8b048">3</i><b>해결사상</b><span>어려운 일을 척척 풀어 준 동료</span><input id="c" maxlength="12" autocomplete="off" placeholder="이름"></label>
+    <button id="go">투표하기</button>
+    <p id="err" role="alert"></p>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <h2>투표했습니다!</h2>
+    <div>앞의 큰 화면에서 결과가 바로 올라갑니다.</div>
+    <ul id="mine"></ul>
+    <button class="ghost" id="edit">고쳐서 다시 내기</button>
+  </div>
+
+  <div class="closed" id="closed" hidden><h2>투표를 마감했습니다</h2><div>앞의 큰 화면에서 수상자를 확인해 주세요!</div></div>
+  <p class="note">한 휴대폰에 한 표입니다. 다시 내면 앞의 표가 바뀝니다.</p>
+</main>
+<script>
+(function(){
+  var SB_URL = 'https://kshhijgecxnngzslpvwe.supabase.co/rest/v1';
+  var SB_KEY = 'sb_publishable_0zmergZcuO4TDW8cXHGzDA_lEy93OL8';
+  var K = 'vote2026', $ = function(i){ return document.getElementById(i); };
+  var NAMES = { a:'버팀목상', b:'웃음보따리상', c:'해결사상' };
+  function rpc(name, body){
+    return fetch(SB_URL + '/rpc/' + name, { method:'POST', headers:{ apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY, 'Content-Type':'application/json' }, body: JSON.stringify(body || {}) })
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.message || '잠시 뒤에 다시 눌러 주세요.'); return j; }); });
+  }
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(K)) || {}; } catch(e){}
+  if (!st.device) {
+    var a = new Uint8Array(16); crypto.getRandomValues(a);
+    st.device = Array.prototype.map.call(a, function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
+    save();
+  }
+  function save(){ try { localStorage.setItem(K, JSON.stringify(st)); } catch(e){} }
+  function clean(s){ return String(s || '').replace(/\s+/g, '').replace(/님$/, ''); }
+  function show(v){ $('f').hidden = v != 'form'; $('done').hidden = v != 'done'; $('closed').hidden = v != 'closed'; }
+  function drawMine(){
+    $('mine').innerHTML = '';
+    ['a','b','c'].forEach(function(k){
+      var li = document.createElement('li');
+      li.textContent = NAMES[k] + ' · ' + (st.vote && st.vote[k] ? st.vote[k] : '(비움)');
+      $('mine').appendChild(li);
+    });
+  }
+  ['a','b','c'].forEach(function(k){ if (st.vote && st.vote[k]) $(k).value = st.vote[k]; });
+
+  rpc('vote2026_tally').then(function(j){
+    if (!j.open) show('closed'); else if (st.vote) { drawMine(); show('done'); } else show('form');
+  }).catch(function(){ show(st.vote ? 'done' : 'form'); if (st.vote) drawMine(); });
+
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = { a: clean($('a').value), b: clean($('b').value), c: clean($('c').value) };
+    if (!v.a && !v.b && !v.c) { $('err').textContent = '이름을 하나 이상 적어 주세요.'; return; }
+    $('go').disabled = true; $('err').textContent = '';
+    rpc('vote2026_submit', { p_device: st.device, p_a: v.a, p_b: v.b, p_c: v.c }).then(function(){
+      st.vote = v; save(); drawMine(); show('done'); scrollTo(0, 0);
+    }).catch(function(x){
+      $('err').textContent = x.message;
+      if (/마감/.test(x.message)) show('closed');
+    }).then(function(){ $('go').disabled = false; });
+  });
+  $('edit').addEventListener('click', function(){ show('form'); $('a').focus(); });
+})();
+</script>
+</body>
+</html>

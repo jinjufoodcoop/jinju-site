@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리끼리 상장 실시간 결과 · 진주텃밭 송년회</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--snow:#f4fbf8;--ink:#12302c;--sub:#4a6660;--yel:#ffc22e;--red:#e83028}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#07332e,#17705f);color:#fff;font:17px/1.5 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,button,.big,.who,.cnt b,.row b{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+.wrap{min-height:100%;display:flex;flex-direction:column;padding:2.2vh max(16px,3vw) 3vh;gap:2.4vh}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+header .t{flex:1 1 380px}
+header small{color:var(--yel);font-size:clamp(16px,1.5vw,22px)}
+h1{margin:0;font-size:clamp(30px,3.6vw,54px);line-height:1.1}
+.cnt{text-align:center;background:#ffffff1a;border-radius:18px;padding:8px 22px}
+.cnt b{display:block;font-size:clamp(40px,4.6vw,72px);line-height:1;color:var(--yel)}
+.cnt span{font-size:clamp(14px,1.2vw,18px);color:#d4ece6}
+.qr{display:flex;align-items:center;gap:14px;background:var(--snow);color:var(--ink);border-radius:18px;padding:10px 16px 10px 10px}
+.qr img,.qr canvas{width:clamp(96px,9vw,150px);height:auto;display:block;image-rendering:pixelated}
+.qr b{font:clamp(18px,1.6vw,24px)/1.2 Jua,sans-serif;display:block}
+.qr span{font-size:clamp(14px,1.2vw,18px);color:var(--sub)}
+#cols{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.col{background:var(--snow);color:var(--ink);border-radius:22px;padding:clamp(14px,1.6vw,24px);display:flex;flex-direction:column;gap:10px}
+.col h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;font-size:clamp(24px,2.4vw,38px);line-height:1.1}
+.col h2 i{flex:none;width:clamp(40px,3.4vw,56px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:.8em}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px}
+.row b{font-size:clamp(20px,1.9vw,30px);overflow-wrap:anywhere;line-height:1.15}
+.row em{font:clamp(18px,1.6vw,26px) Jua,sans-serif;font-style:normal;color:var(--sub)}
+.row div{grid-column:1/-1;height:clamp(10px,1.1vh,16px);background:#dcefe9;border-radius:9px;overflow:hidden}
+.row div span{display:block;height:100%;border-radius:9px;transition:width .5s}
+.row.top b{color:#b3150e}
+.empty{color:var(--sub);font-size:clamp(16px,1.4vw,22px);margin:auto 0;text-align:center}
+.hide .row b{filter:blur(9px)}
+footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center}
+footer .st{margin-right:auto;color:#d4ece6;font-size:15px}
+button{font-size:18px;min-height:46px;padding:6px 18px;border:0;border-radius:12px;background:#ffffff26;color:#fff;cursor:pointer}
+button.hero{background:var(--yel);color:#3a2400;font-size:22px;padding:8px 26px}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#7d1220;color:#fff}
+dialog[open]{display:grid;place-items:center}
+dialog::backdrop{background:#7d1220}
+.open{text-align:center;width:min(94vw,1100px)}
+.open p{margin:0;font-size:clamp(22px,2.4vw,34px)}
+.big{font-size:clamp(40px,5vw,72px);color:var(--yel);line-height:1.1;margin:6px 0 2vh}
+.who{font-size:clamp(70px,11vw,170px);line-height:1.05;overflow-wrap:anywhere}
+.pop{animation:pp .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pp{0%{transform:scale(.2)}}
+.acts{display:flex;justify-content:center;gap:12px;margin-top:4vh;flex-wrap:wrap}
+.admin{background:var(--snow);color:var(--ink);border-radius:20px;padding:26px;width:min(92vw,480px);text-align:left}
+.admin h2{margin:0 0 12px;font-size:26px}
+.admin input{width:100%;font-size:18px;padding:12px;border:2px solid #8db5ac;border-radius:10px;margin-bottom:12px}
+.admin button{background:#0c4a43;width:100%;margin-top:8px}
+.admin button.red{background:var(--red)}
+#amsg{min-height:1.4em;color:#b3150e;margin:8px 0 0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:900px){#cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="t"><small>② 마음치유 · 우리끼리 상장</small><h1>실시간 투표 결과</h1></div>
+    <div class="cnt"><b id="voters">0</b><span>명 투표</span></div>
+    <div class="qr"><div id="qr"></div><div><b>휴대폰으로 찍어<br>투표하기</b><span>jjcoop.co.kr/vote</span></div></div>
+  </header>
+  <section id="cols"></section>
+  <footer>
+    <span class="st" id="st">불러오는 중…</span>
+    <button id="hide" aria-pressed="false">이름 가리기</button>
+    <button id="adm">관리</button>
+    <button class="hero" id="reveal">수상자 발표</button>
+  </footer>
+</div>
+
+<dialog id="dlg"><div class="open" id="pane"></div><canvas id="fx"></canvas></dialog>
+<dialog id="dlgA"><form class="admin" id="af" method="dialog">
+  <h2>관리</h2>
+  <label for="pw">담당자 비밀번호 (절임배추 담당자 화면과 같음)</label>
+  <input id="pw" type="password" autocomplete="current-password">
+  <button type="button" id="close" class="red">투표 마감</button>
+  <button type="button" id="reopen">투표 다시 열기</button>
+  <button type="button" id="clear">모든 표 지우기 (연습 표 지울 때)</button>
+  <button type="button" id="ax">닫기</button>
+  <p id="amsg" role="status"></p>
+</form></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+  var SB_URL = 'https://kshhijgecxnngzslpvwe.supabase.co/rest/v1';
+  var SB_KEY = 'sb_publishable_0zmergZcuO4TDW8cXHGzDA_lEy93OL8';
+  var VOTE_URL = 'https://jjcoop.co.kr/vote/';
+  var AW = [['a','버팀목상','#f0a800','1'],['b','웃음보따리상','#00a8a8','2'],['c','해결사상','#a8b048','3']];
+  var $ = function(i){ return document.getElementById(i); };
+  var T = null, step = 0, armed = 0;
+  function rpc(name, body){
+    return fetch(SB_URL + '/rpc/' + name, { method:'POST', headers:{ apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY, 'Content-Type':'application/json' }, body: JSON.stringify(body || {}) })
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.message || '연결이 안 됩니다'); return j; }); });
+  }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  // QR
+  try {
+    var q = qrcode(0, 'M'); q.addData(VOTE_URL); q.make();
+    $('qr').innerHTML = q.createImgTag(6, 8);
+    $('qr').firstChild.alt = '투표 화면 QR 코드';
+  } catch(e) { $('qr').textContent = ''; }
+
+  function draw(){
+    $('voters').textContent = T.voters;
+    var cols = $('cols'); cols.innerHTML = '';
+    AW.forEach(function(w){
+      var list = T[w[0]] || [], max = list.length ? list[0].n : 0;
+      var c = el('div', 'col'), h = el('h2'), i = el('i', null, w[3]);
+      i.style.background = w[2]; h.appendChild(i); h.appendChild(document.createTextNode(w[1])); c.appendChild(h);
+      if (!list.length) c.appendChild(el('div', 'empty', '아직 표가 없어요'));
+      list.slice(0, 6).forEach(function(r){
+        var row = el('div', 'row' + (r.n == max ? ' top' : ''));
+        row.appendChild(el('b', null, r.name)); row.appendChild(el('em', null, r.n + '표'));
+        var bar = el('div'), s = el('span'); s.style.width = Math.round(r.n / max * 100) + '%'; s.style.background = w[2];
+        bar.appendChild(s); row.appendChild(bar); c.appendChild(row);
+      });
+      if (list.length > 6) c.appendChild(el('div', 'empty', '그 밖에 ' + (list.length - 6) + '명'));
+      cols.appendChild(c);
+    });
+    $('st').textContent = (T.open ? '투표 받는 중' : '투표 마감') + ' · ' + new Date().toLocaleTimeString('ko-KR') + ' 기준';
+  }
+  function tick(){
+    rpc('vote2026_tally').then(function(j){ T = j; draw(); })
+      .catch(function(){ $('st').textContent = '연결을 다시 시도하는 중…'; })
+      .then(function(){ setTimeout(tick, 2000); });
+  }
+  tick();
+
+  $('hide').addEventListener('click', function(){
+    var on = !document.body.classList.contains('hide');
+    document.body.classList.toggle('hide', on);
+    this.textContent = on ? '이름 보이기' : '이름 가리기'; this.setAttribute('aria-pressed', on);
+  });
+
+  // 수상자 발표: 상 하나씩
+  var raf;
+  function confetti(){
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var c = $('fx'), x = c.getContext('2d'), w = c.width = innerWidth, h = c.height = innerHeight, n = 0;
+    cancelAnimationFrame(raf);
+    var p = []; for (var k = 0; k < 140; k++) p.push({ x:w/2, y:h*.45, a:(Math.random()-.5)*w/55, b:-Math.random()*h/42-4, s:8+Math.random()*10, r:Math.random()*6, c:['#ffc22e','#fff','#00c2c2','#c5d050','#ff7b5a'][Math.random()*5|0] });
+    (function f(){ x.clearRect(0,0,w,h); p.forEach(function(q){ q.x+=q.a; q.y+=q.b; q.b+=h/2600; q.r+=.12; x.save(); x.translate(q.x,q.y); x.rotate(q.r); x.fillStyle=q.c; x.fillRect(-q.s/2,-q.s/4,q.s,q.s/2); x.restore(); }); if (n++ < 190) raf = requestAnimationFrame(f); else x.clearRect(0,0,w,h); })();
+  }
+  function showAward(){
+    var w = AW[step], list = (T && T[w[0]]) || [], pane = $('pane'); pane.innerHTML = '';
+    pane.appendChild(el('p', null, '2026 진주텃밭 우리끼리 상장'));
+    pane.appendChild(el('div', 'big', w[1]));
+    if (!list.length) pane.appendChild(el('div', 'who', '표가 없어요'));
+    else {
+      var max = list[0].n, win = list.filter(function(r){ return r.n == max; });
+      pane.appendChild(el('div', 'who pop', win.map(function(r){ return r.name; }).join(' · ')));
+      pane.appendChild(el('p', null, (win.length > 1 ? '공동 수상 · ' : '') + max + '표'));
+      confetti();
+    }
+    var acts = el('div', 'acts'), b = el('button', 'hero', step < 2 ? '다음 상 발표' : '결과판으로');
+    b.addEventListener('click', function(){ step++; if (step < 3) showAward(); else { step = 0; $('dlg').close(); } });
+    acts.appendChild(b); pane.appendChild(acts); b.focus();
+  }
+  $('reveal').addEventListener('click', function(){ if (!T) return; step = 0; $('dlg').showModal(); showAward(); });
+
+  // 관리
+  $('adm').addEventListener('click', function(){ $('amsg').textContent = ''; $('dlgA').showModal(); $('pw').focus(); });
+  $('ax').addEventListener('click', function(){ $('dlgA').close(); });
+  function admin(fn, body, ok){
+    var p = $('pw').value; if (!p) { $('amsg').textContent = '비밀번호를 넣어 주세요.'; return; }
+    body.p_pass = p;
+    rpc(fn, body).then(function(j){ $('amsg').textContent = j.error ? j.error : ok(j); })
+      .catch(function(x){ $('amsg').textContent = x.message; });
+  }
+  $('close').addEventListener('click', function(){ admin('vote2026_desk_set_open', { p_open:false }, function(){ return '투표를 마감했습니다.'; }); });
+  $('reopen').addEventListener('click', function(){ admin('vote2026_desk_set_open', { p_open:true }, function(){ return '투표를 다시 열었습니다.'; }); });
+  $('clear').addEventListener('click', function(){
+    var b = this;
+    if (!armed) { b.textContent = '정말 모두 지울까요? 한 번 더 누르기'; armed = setTimeout(function(){ armed = 0; b.textContent = '모든 표 지우기 (연습 표 지울 때)'; }, 5000); return; }
+    clearTimeout(armed); armed = 0; b.textContent = '모든 표 지우기 (연습 표 지울 때)';
+    admin('vote2026_desk_clear', {}, function(j){ return j.deleted + '표를 지웠습니다.'; });
+  });
+})();
+</script>
+</body>
+</html>
