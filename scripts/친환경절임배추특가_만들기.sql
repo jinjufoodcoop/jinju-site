@@ -12,7 +12,7 @@
 --     (취소하면 그만큼 다시 주문할 수 있게 됩니다). 동시에 눌러도 50을 넘지 않게 잠그고 셉니다.
 --   - 50상자가 다 나가면 주문 페이지에 「모두 나갔습니다」가 뜨고 주문이 막힙니다.
 --   - 수령: 12/21(월) 금산점·초전점·진양호점 / 택배는 12/21(월) 발송 → 12/22(화) 도착.
---   - 12/21(월) 0시(한국 시각)가 지나면 저절로 주문이 닫힙니다.
+--   - (2026-12-21 바꿈) 저절로 닫히는 시각은 없앴습니다. 담당자 화면 「주문 받기 멈추기」로 닫습니다.
 --   - 담당자 화면 비밀번호는 절임배추 담당자 화면과 같은 것 (kimjang_desk_check).
 -- ══════════════════════════════════════════════════════════════
 
@@ -73,8 +73,7 @@ security definer
 set search_path = public
 as $$
   select json_build_object(
-    'open', coalesce((select open from public.eco_setting where id = 1), true)
-            and now() < timestamptz '2026-12-21 00:00:00+09',
+    'open', coalesce((select open from public.eco_setting where id = 1), true),
     'left', public.eco_left(),
     'limit', coalesce((select limit_boxes from public.eco_setting where id = 1), 50));
 $$;
@@ -103,8 +102,7 @@ declare
   lft int;
   new_id bigint;
 begin
-  if now() >= timestamptz '2026-12-21 00:00:00+09'
-     or not coalesce((select open from public.eco_setting where id = 1), true) then
+  if not coalesce((select open from public.eco_setting where id = 1), true) then
     raise exception '주문을 마감했습니다. 고맙습니다.' using errcode = '23514';
   end if;
   if char_length(btrim(coalesce(p_orderer_name,''))) not between 1 and 20 then
@@ -183,7 +181,7 @@ begin
   if err is not null then return json_build_object('error', err); end if;
   return json_build_object(
     'open', coalesce((select open from public.eco_setting where id = 1), true),
-    'closed_by_time', now() >= timestamptz '2026-12-21 00:00:00+09',
+    'closed_by_time', false,
     'left', public.eco_left(),
     'limit', coalesce((select limit_boxes from public.eco_setting where id = 1), 50),
     'orders', coalesce((
